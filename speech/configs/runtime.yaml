@@ -1,0 +1,16 @@
+schema_version: 1
+status: selected_fp32_pending_bound_preflight
+device_kind: npu
+distributed_backend: hccl
+precision: fp32
+frontend_device: npu
+decoder_device: cpu
+dataloader_workers: 4
+pin_memory: true
+prefetch_factor: 2
+persistent_workers: true
+compile_mode: eager
+gradient_clip_norm: null
+checkpoint_at_evaluation: true
+distributed_timeout_sec: 600
+notes: "FP32 candidate for Ascend A3/CANN 9.0.1. Precision remains unfrozen until the image-bound preflight and full NadamW validation are evaluated."

@@ -1,0 +1,10 @@
+Network = ResNet50_ID0095_for_PyTorch
+RankSize = 4
+BatchSize = 2048
+DeviceType = aarch64
+CaseName = ResNet50_ID0095_for_PyTorch_bs2048_4p_acc
+ActualFPS = 
+TrainingTime = 
+TrainAccuracy = 
+ActualLoss = 
+E2ETrainingTime = 5

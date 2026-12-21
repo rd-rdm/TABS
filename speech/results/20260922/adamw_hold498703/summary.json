@@ -1,0 +1,64 @@
+{
+  "id": "adamw_hold498703",
+  "algorithm": "adamw",
+  "seed": 42,
+  "description": "500k parent cut at step498703; exact restored LR held constant",
+  "status": "converged",
+  "stop_reason": "validation_plateau",
+  "final_result_step": 584593,
+  "last_logged_step": 584500,
+  "full_evaluation_count": 48,
+  "last_test": {
+    "split": "test",
+    "wer": 0.047348099979678926,
+    "ctc_loss": 0.14876113271475228,
+    "word_errors": 2097,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 584593,
+    "training_seconds": 115200.13611185201
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.08311707889607943,
+    "ctc_loss": 0.28673285706249646,
+    "word_errors": 7719,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 584593,
+    "training_seconds": 115200.13611185201
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.0829555610591263,
+    "ctc_loss": 0.2866033103792041,
+    "word_errors": 7704,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 547775,
+    "training_seconds": 108000.01640348509
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.0471674682200998,
+    "ctc_loss": 0.1487156048288783,
+    "word_errors": 2089,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 547775,
+    "training_seconds": 108000.01640348509
+  },
+  "training_seconds": 115200.13611185201,
+  "parent_training_seconds": 98400.11382205691,
+  "segment_training_seconds": 16800.022289795103,
+  "resume_boundaries": [
+    {
+      "global_step": 498703,
+      "training_seconds": 98400.11382205691,
+      "learning_rates": [
+        3.5261731702440425e-08
+      ]
+    }
+  ],
+  "complete_five_seed_benchmark": false
+}

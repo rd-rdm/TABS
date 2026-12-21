@@ -1,0 +1,20 @@
+schema_version: 1
+name: nadamw
+freeze_status: user_approved_500k_candidate
+implementation: historical_algoperf_custom_nadamw
+source_commit: 27774a6e5cb4c0f9a879bf7216306306da3e2ebc
+source_file: reference_algorithms/target_setting_algorithms/pytorch_nadamw.py
+configuration_source: historical_nadamw_point_user_approved_500k_clamped_decay
+learning_rate: 0.001308209823469072
+beta1: 0.9731333693827139
+beta2: 0.9981232922116359
+epsilon: 1.0e-8
+weight_decay: 0.16375311233774334
+warmup_steps: 9999
+scheduler: linear_warmup_cosine_decay_clamped
+scheduler_target_steps: 500000
+clamp_cosine_after_end: true
+dropout_rate: 0.0
+aux_dropout_rate: 0.0
+label_smoothing: 0.1
+notes: "2026-09-08 user-approved fresh seed42 candidate. Only decay endpoint and post-end clamp changed; warmup and optimizer values preserved. Label smoothing remains ignored by historical CTC. Old completed/interrupted attempts are preserved separately."

@@ -1,0 +1,56 @@
+{
+  "id": "adamw_cosine99999_floor1pct",
+  "algorithm": "adamw",
+  "seed": 42,
+  "description": "Fresh 99999-step cosine to 1%-peak floor",
+  "status": "algorithm_failure",
+  "stop_reason": "max_training_seconds",
+  "final_result_step": 489260,
+  "last_logged_step": 489200,
+  "full_evaluation_count": 43,
+  "last_test": {
+    "split": "test",
+    "wer": 0.055002370791844474,
+    "ctc_loss": 0.1683478608184583,
+    "word_errors": 2436,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 489260,
+    "training_seconds": 101780.1118899663
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.09460638103134522,
+    "ctc_loss": 0.31499024566699796,
+    "word_errors": 8786,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 489260,
+    "training_seconds": 101780.1118899663
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.08739191764743887,
+    "ctc_loss": 0.30296020275105784,
+    "word_errors": 8116,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 158215,
+    "training_seconds": 36000.23497334833
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.05127684075052496,
+    "ctc_loss": 0.16244091525562385,
+    "word_errors": 2271,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 158215,
+    "training_seconds": 36000.23497334833
+  },
+  "training_seconds": 101780.1118899663,
+  "parent_training_seconds": 0.0,
+  "segment_training_seconds": 101780.1118899663,
+  "resume_boundaries": [],
+  "complete_five_seed_benchmark": false
+}

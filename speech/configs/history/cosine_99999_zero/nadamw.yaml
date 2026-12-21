@@ -1,0 +1,19 @@
+schema_version: 1
+name: nadamw
+freeze_status: frozen
+implementation: historical_algoperf_custom_nadamw
+source_commit: 27774a6e5cb4c0f9a879bf7216306306da3e2ebc
+source_file: reference_algorithms/target_setting_algorithms/pytorch_nadamw.py
+configuration_source: historical_conformer_target_setting_point
+learning_rate: 0.001308209823469072
+beta1: 0.9731333693827139
+beta2: 0.9981232922116359
+epsilon: 1.0e-8
+weight_decay: 0.16375311233774334
+warmup_steps: 9999
+scheduler: linear_warmup_cosine_decay
+dropout_rate: 0.0
+aux_dropout_rate: 0.0
+label_smoothing: 0.1
+notes: "Label smoothing is ignored by the historical CTC loss implementation."
+

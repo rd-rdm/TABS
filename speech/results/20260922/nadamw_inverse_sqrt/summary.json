@@ -1,0 +1,56 @@
+{
+  "id": "nadamw_inverse_sqrt",
+  "algorithm": "nadamw",
+  "seed": 42,
+  "description": "10000-step warmup + inverse square root; own peak",
+  "status": "algorithm_failure",
+  "stop_reason": "max_training_seconds",
+  "final_result_step": 505351,
+  "last_logged_step": 505300,
+  "full_evaluation_count": 43,
+  "last_test": {
+    "split": "test",
+    "wer": 0.05590552958974011,
+    "ctc_loss": 0.16843036992954946,
+    "word_errors": 2476,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 505351,
+    "training_seconds": 101780.08709062648
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.09595236300595462,
+    "ctc_loss": 0.3244326021294682,
+    "word_errors": 8911,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 505351,
+    "training_seconds": 101780.08709062648
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.09438025605961085,
+    "ctc_loss": 0.3216443942078716,
+    "word_errors": 8765,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 429157,
+    "training_seconds": 86400.14184686542
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.05667321456795141,
+    "ctc_loss": 0.17240391548340114,
+    "word_errors": 2510,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 429157,
+    "training_seconds": 86400.14184686542
+  },
+  "training_seconds": 101780.08709062648,
+  "parent_training_seconds": 0.0,
+  "segment_training_seconds": 101780.08709062648,
+  "resume_boundaries": [],
+  "complete_five_seed_benchmark": false
+}

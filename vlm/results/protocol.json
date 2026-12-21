@@ -1,0 +1,274 @@
+{
+  "suite": "formal_s1_gbs64_100k_parallel_20260919_v2",
+  "stage": "stage1_vision_only",
+  "scope": "fixed-preset paired-seed optimizer comparison, not tuned-best ranking",
+  "model": "Qwen2-VL-2B custom FSDP optim_grads_params; untied embeddings",
+  "initialization": "fresh C4-20k common model; not resumed from previous optimizer trials",
+  "checkpoint_source": "/storage/home/maysh/vlm_c4_fsdp3/runs/qwen2vl2b_initial_181_20260910_language_100k/checkpoints/iter_0020000",
+  "checkpoint": {
+    ".metadata": {
+      "bytes": 484400,
+      "sha256": "0fd150f20049b0a51b054eb334c92e372d837071014d55bc90bba0f729643c02"
+    },
+    "__0_0.distcp": {
+      "bytes": 1464097631,
+      "sha256": "4d4bebefa7051f6b40924162ae450ad7a500e3cd63c0ba91d9bae9f149af920b"
+    },
+    "__0_1.distcp": {
+      "bytes": 1464040243,
+      "sha256": "ad8ffb49f177f5e61b30dc6be1cd8571d5b49a62eb6384e8c2e28cc19e4116ae"
+    },
+    "__1_0.distcp": {
+      "bytes": 1463669315,
+      "sha256": "003b81af22bc3073926d2b08924f5f66c091aae1f05dd44402b9e62cf5f2a462"
+    },
+    "__1_1.distcp": {
+      "bytes": 1463048771,
+      "sha256": "8c7e7d9e016ce6a070f50842e68a12f3144b26a4a177fc0891ef0638e41deccc"
+    },
+    "__2_0.distcp": {
+      "bytes": 1463478524,
+      "sha256": "b826400b2a72b585f487931e3b1d71fb8d2e452fc87a7b887307796fba1a9e6c"
+    },
+    "__2_1.distcp": {
+      "bytes": 1463441418,
+      "sha256": "97bbdd0aca0d6f7c73e6c1061785e8337ab30f44e131dde4df032a2a4259d9cc"
+    },
+    "__3_0.distcp": {
+      "bytes": 1465115963,
+      "sha256": "773f55ed4e45a51c03ed9fa408dd922ab278a268bd4afe6bd251818851d19dcb"
+    },
+    "__3_1.distcp": {
+      "bytes": 1461778747,
+      "sha256": "94dab490740a9010c1cb7e89c17c70e081d56f063c185d3ed99c7917a309c0db"
+    },
+    "__4_0.distcp": {
+      "bytes": 1463669315,
+      "sha256": "be8ab8d01c068d46466c2f0f98fa95b6aa0f4f7724bec1588d73f7c9c3609298"
+    },
+    "__4_1.distcp": {
+      "bytes": 1463048771,
+      "sha256": "44f6e85efab1beb6a1b22a939a7b8b22148c29b82200ff8b310feaf5d0667ac1"
+    },
+    "__5_0.distcp": {
+      "bytes": 1463202434,
+      "sha256": "877994a894372e20c2dd1f21c399491dec380969489206386678cf995b9888ca"
+    },
+    "__5_1.distcp": {
+      "bytes": 1463793204,
+      "sha256": "2dad87e2ed7383dd2b703e5138d108344ce337b5f9432ca62faf32135d218bb6"
+    },
+    "__6_0.distcp": {
+      "bytes": 1463669315,
+      "sha256": "bcbd5a512bbb80de834ec808ba499eff1baa2159b1f34ee1a131c9fb88f34f33"
+    },
+    "__6_1.distcp": {
+      "bytes": 1463051925,
+      "sha256": "dd334f48f9742e51eab2c6665d23254bd864bd91c6d03f80cf298ff184fdc4f9"
+    },
+    "__7_0.distcp": {
+      "bytes": 1463625795,
+      "sha256": "b66268876cd90b6cd090a34814382ac81314f7e84a76c0494db48b6f8d34353a"
+    },
+    "__7_1.distcp": {
+      "bytes": 1463147422,
+      "sha256": "9f1262a7deb0a8e6b91e201839ba508c0bbf561450c70efdf8e46f2ef07202ac"
+    },
+    "common.pt": {
+      "bytes": 29917,
+      "sha256": "042228bce23a307960938eef7ef56659a7e845c7142b7ff8d920c8cb465d5278"
+    },
+    "metadata.json": {
+      "bytes": 119,
+      "sha256": "9817072de14c715c70e8435a7fee90bac30abaf6885fc53ade6fe88babeef851"
+    }
+  },
+  "train_iters": 100000,
+  "global_batch_size": 64,
+  "micro_batch_size": 8,
+  "world_size": 8,
+  "node": "four independent eight-card nodes",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "runs": [
+    {
+      "seed": 42,
+      "optimizer": "adamw",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s42"
+    },
+    {
+      "seed": 42,
+      "optimizer": "muon",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_muon_s42"
+    },
+    {
+      "seed": 42,
+      "optimizer": "signsgd",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_signsgd_s42"
+    },
+    {
+      "seed": 42,
+      "optimizer": "lamb",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_lamb_s42"
+    },
+    {
+      "seed": 43,
+      "optimizer": "muon",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_muon_s43"
+    },
+    {
+      "seed": 43,
+      "optimizer": "signsgd",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_signsgd_s43"
+    },
+    {
+      "seed": 43,
+      "optimizer": "lamb",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_lamb_s43"
+    },
+    {
+      "seed": 43,
+      "optimizer": "adamw",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s43"
+    },
+    {
+      "seed": 44,
+      "optimizer": "signsgd",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_signsgd_s44"
+    },
+    {
+      "seed": 44,
+      "optimizer": "lamb",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_lamb_s44"
+    },
+    {
+      "seed": 44,
+      "optimizer": "adamw",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s44"
+    },
+    {
+      "seed": 44,
+      "optimizer": "muon",
+      "run_id": "formal_s1_gbs64_100k_parallel_20260919_v2_muon_s44"
+    }
+  ],
+  "sequence_length": 2048,
+  "image_resolution": 224,
+  "train_pool_size": 196608,
+  "training_examples_per_run": 6400000,
+  "training_membership": "reservoir seed 20260911 from first 32 sorted training manifests",
+  "training_order": "same fixed shuffled manifest per seed across all optimizers",
+  "validation": "8 cached batches per rank; 512 fixed examples",
+  "validation_interval": 1000,
+  "eval_iters": 8,
+  "save_interval": 5000,
+  "primary_metric": "mean batch supervised token CE on fixed 512-example validation",
+  "secondary_metrics": [
+    "zero-image CE delta",
+    "median steady-state step milliseconds",
+    "wall-clock seconds"
+  ],
+  "report": "matched-step curves and final mean/sample-SD across three paired seeds",
+  "lr": 1e-05,
+  "min_lr": 1e-06,
+  "warmup_iters": 100,
+  "schedule": "cosine to step 100000",
+  "weight_decay": 0.01,
+  "clip_grad": 1.0,
+  "precision": "bf16",
+  "adamw": {
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08
+  },
+  "muon": {
+    "matrix_lr_multiplier": 20,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "fallback_beta1": 0.9,
+    "fallback_beta2": 0.95,
+    "fallback_eps": 1e-08
+  },
+  "signsgd": {
+    "momentum": 0
+  },
+  "checkpoints": "model and RNG only, all optimizers identical; no automatic partial-run resume",
+  "stop_rule": "fixed budget; halt entire queue on failure or audit mismatch, never silently discard a trial",
+  "limitations": [
+    "Fixed 196608-image pool; 6.4M exposures per trial, not 6.4M unique images.",
+    "Three paired order seeds; no initialization variance or hyperparameter tuning.",
+    "Previous 20k trajectories are not prefixes: the LR decay horizon is now 100k.",
+    "Model and RNG checkpoints only; no automatic optimizer-state resume.",
+    "Optimizers run concurrently on separate nodes; seeds sequential within each optimizer.",
+    "Node effects and concurrent shared-storage IO confound wall-time comparisons."
+  ],
+  "source_hashes": {
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00000.jsonl": "e0e0017c3e424d5825e1c7aaa4d47b881d90e67b68200c1a84ec2e2c920186a7",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00001.jsonl": "e2268972c243053d0ea2a772d3a857bd3a7bdce723e8fd01d0cbcb2d5d657f3b",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00002.jsonl": "f2c1b50ad6627eaf98cb4c65d77c4dbbe4a2dbe21a1a5dd2089ec08a8c8addac",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00003.jsonl": "2bfebb6b6b36a03a1d4df185a51eff28bec7991dc5754702dca17bc5ece2ad2b",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00004.jsonl": "d55e157a317cbfae630ba4a3e50a1037b45d7c5882ffb1c23f80874ad8169404",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00005.jsonl": "b0ef8e4ebebe508736983a0f27cc7086a7a819a3ed6e2ddca2b35eac2cdc9dc1",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00006.jsonl": "03f4fb975067ee6300da827533b2fe45c58b0fd362e73f4ac3b815796c8fa9cc",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/validation_runtime32/validation_rank_00007.jsonl": "0586288218b8a2d9dfb5b024dbfb0c7b4c23e87f10a86802a5779890e870fb90",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000000_ccs_00388.jsonl": "0ff796f961ba73e9af6653dd4a3b0d087037ce3c19824071a25e534eac8a1475",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000001_datacomp_hq_00001158.jsonl": "c7f104f0fcf74ccb76b28fa5183415ce6a831fa8428c302284931ddca3c45b6b",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000002_datacomp_hq_00000232.jsonl": "164cf2467b7a7fb5f114ce961d9d8ac8ea2ed072b091a1dcbd3eb6269f6e3ff4",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000003_datacomp_hq_00000486.jsonl": "706d8fb9fcf75f3078718453a47e6cc0199e9215b80f560b75a9e3b8e3216b8d",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000004_ccs_00808.jsonl": "49584480b17fa12cfd48fd0bd8d9904c711554a1bca367ade4848ae56daf402f",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000005_datacomp_hq_00001398.jsonl": "fa9536b589b2e8661d7e2a342e4fc54a9eeb60972b58b79b88abd14292bded90",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000006_datacomp_hq_00000140.jsonl": "e588591b0589f0cb41abb12608cd84c3ba5e9a6fc59ba5d38b03b87d496ab400",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000007_datacomp_hq_00000908.jsonl": "34b3ac9984150e61ff219c6c4c5ce990ef1592ea1ae941d0cc27e3bc2ab6ac7c",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000008_datacomp_hq_00001762.jsonl": "9336cc4b657460559aab1f9c9d70c58a61f6d4fbde592214c34f361502267100",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000009_datacomp_hq_00000585.jsonl": "76c39a37d0e6fdd5e2c80490b19b008245bd76ecd5da1f444710c9f662d41063",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000010_datacomp_hq_00001489.jsonl": "bf28d1f668b04a5bc7e55a2c4471d3491e7f729ec53f1bfe0feed1c4cab8d1d4",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000011_datacomp_hq_00001848.jsonl": "d3561ca1a9bbb11517d05f1f3433c41ea4fd804fc149be35653be289805d1d08",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000012_datacomp_hq_00000571.jsonl": "6fe26e12d1a5ff07f11dab7e647b340d9ac15e6caac804c9f91bce78c3770a6f",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000013_ccs_00718.jsonl": "170b0e7dedb61d84b2685fac8979ea2ef2857c4ef5c6be05127e4dc872581e5c",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000014_datacomp_hq_00001783.jsonl": "f9320c9936e7ba1f12f09da73a935ecb6c676cd9cc4d2d90142d5e9e7de08bb1",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000015_ccs_00432.jsonl": "efeed8b276b63ef0568404b40bad3e609dbce65ebc0e5e186f3d535d40d2f2c2",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000016_ccs_01073.jsonl": "9b02154b56b0119a372fd9327c3859080a5b33c4d5d0358919e305692d55cee4",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000017_datacomp_hq_00001506.jsonl": "cf829db9d1a2ca5fff4ff9b0946b251218b733fb678a7b66574cca3c116a43cf",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000018_datacomp_hq_00001102.jsonl": "916299253a071697d8322749b9f60aa74f09a4d1f0eabb6f4edca47da2deb954",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000019_datacomp_hq_00000095.jsonl": "a75e8b7a395dbcb8d38fee1a916e2dccc950c608d4cf1c98f78fa07bcfc17ece",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000020_datacomp_hq_00000871.jsonl": "1bcb2dee67da9dac94725fb29a15d774e83c693d2c59183380a7cd1596f52db4",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000021_ccs_00701.jsonl": "ecf0f95e3bf25ce3bc03b41ae5a5b1832c74a937f0b27d0e93edc5a2b272e9c6",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000022_ccs_00279.jsonl": "4764cada151765f3991d5276a760ae40de02e0ce2a9019e757796cd07b2aa2b1",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000023_datacomp_hq_00001628.jsonl": "770e7c75df2205e2e5f667a33665b0b2eb51ffff4d4c73838b0690555a70f43f",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000024_ccs_00926.jsonl": "608d857b84ae523cff8995a9f20af88fc92333c2c8d283bb26994562c4a310aa",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000025_ccs_01031.jsonl": "ea41ef710a78cbd1fbe55030516012f37c9f7ccb766f48b48d6a60dd87e7131c",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000026_ccs_01166.jsonl": "7a433ee2cf6effe9f0652288323f65fe9a4ffc30c95976ce2e7137b1350c2061",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000027_ccs_00975.jsonl": "8b08503afcb9909f73bf40f1f7939baf50ffd964dd81c19606ce6a76c339688f",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000028_datacomp_hq_00001574.jsonl": "c938ce551aba3547b18720fe1c2bc1a935c97f4ddc6a611187f18a82a9752d7e",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000029_datacomp_hq_00001321.jsonl": "3ad13eddaf88cdf0272436eb4b0da31885c17e19df3526a89150bd7f47774c29",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000030_datacomp_hq_00000338.jsonl": "4fce66efca7bf9069bb5b17eff62fdc34ded4ca94b3f34db525f4138b47ef334",
+    "/mnt/liuyx_data/vlm_optimizer_bench/datasets/mindspeed_qwen2vl_formal_v1/manifests/train/000031_datacomp_hq_00000057.jsonl": "f153f62b0d7e1b3afbe55d3f0cc18a1d00586583a4af8a96a614a194a3bd6e40"
+  },
+  "excluded_validation_overlap": 0,
+  "gradient_accumulation_steps": 1,
+  "training_pool_passes": 6.510416666666667,
+  "tar_reader_cache": "64 open archives per process; close on eviction; reset after fork",
+  "supersedes": "formal_s1_20k_20260911_v1",
+  "batch_profile": "/storage/home/maysh/vlm_c4_fsdp3/comparisons/batch_profile_20260911_v3/selection.json",
+  "hccl_op_expansion_mode": "HOST_TS",
+  "lamb": {
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-06,
+    "trust_clip": 10,
+    "bias_correction": true,
+    "trust_scope": "original tensor; DP-summed squared norms",
+    "decay": "added to Adam direction before trust ratio"
+  },
+  "nodes": {
+    "adamw": "10.1.0.181",
+    "muon": "10.1.0.154",
+    "signsgd": "10.1.0.163",
+    "lamb": "10.1.0.132"
+  },
+  "source_suite": "/storage/home/maysh/vlm_c4_fsdp3/comparisons/formal_s1_gbs64_20k_lamb_132_20260914_v4"
+}

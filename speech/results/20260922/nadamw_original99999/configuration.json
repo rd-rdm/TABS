@@ -1,0 +1,20 @@
+{
+  "optimizer": "nadamw",
+  "seed": 42,
+  "limits": {
+    "eval_max_batches": null,
+    "eval_period_seconds": 2400.0,
+    "max_steps": 99999,
+    "max_training_seconds": 101780.0
+  },
+  "device": {
+    "kind": "npu",
+    "device_name": "Ascend910_9392",
+    "precision": "fp32",
+    "torch_npu_version": "2.10.0.post2",
+    "torch_version": "2.10.0+cpu"
+  },
+  "world_size": 16,
+  "model_parameter_count": 32321792,
+  "continuation": {}
+}

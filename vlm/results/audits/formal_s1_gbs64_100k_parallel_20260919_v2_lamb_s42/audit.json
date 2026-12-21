@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "final_validation": {
+    "step": 100000,
+    "loss": 7.419532,
+    "zero_image_delta": 0.4096294
+  },
+  "paired_seed": 42
+}

@@ -1,0 +1,13 @@
+python convert_ckpt.py \
+       --use-mcore-models \
+       --model-type GPT \
+       --load-model-type hf \
+       --save-model-type mg \
+       --target-tensor-parallel-size 1 \
+       --target-pipeline-parallel-size 1 \
+       --load-dir /home/shiqk/sqk_file/qwen3_model \
+       --save-dir ./model_weights/Qwen3-0.6B-mcore \
+       --tokenizer-model /home/shiqk/sqk_file/qwen3_model/tokenizer.json \
+       --model-type-hf qwen3 \
+       --params-dtype bf16 \
+       --spec mindspeed_llm.tasks.models.spec.qwen3_spec layer_spec

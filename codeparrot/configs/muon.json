@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "model": {
+    "config_path": "artifacts/codeparrot-small-tokenizer",
+    "npu_attention_fp32": true
+  },
+  "data": {
+    "context_length": 1024,
+    "input_dir": "data/processed/tokenized_v1",
+    "manifest": "data/processed/tokenized_v1/manifest.json",
+    "num_workers": 2,
+    "persistent_workers": true,
+    "prefetch_factor": 2,
+    "tokenizer_dir": "artifacts/codeparrot-small-tokenizer",
+    "verification_report": "reports/tokenization/verification.json"
+  },
+  "optimizer": {
+    "auxiliary_learning_rate": 0.0005,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "gradient_clip": 1.0,
+    "learning_rate": 0.02,
+    "min_learning_rate": 0.002,
+    "momentum": 0.95,
+    "name": "muon",
+    "warmup_steps": 275,
+    "weight_decay": 0.1
+  },
+  "training": {
+    "amp_growth_interval": 2147483647,
+    "amp_init_scale": 4096.0,
+    "checkpoint_every": 500,
+    "ddp_find_unused_parameters": true,
+    "ddp_static_graph": false,
+    "deterministic_algorithms": true,
+    "gradient_accumulation_steps": 16,
+    "max_steps": 27436,
+    "micro_batch_size": 8,
+    "precision": "fp16",
+    "seed": 20260906
+  },
+  "validation": {
+    "every": 250,
+    "full_steps": [
+      0,
+      13719,
+      27436
+    ],
+    "subset_contexts": 16384
+  },
+  "checkpoint": {
+    "keep_recent": 3,
+    "milestone_steps": [
+      13719,
+      27436
+    ]
+  }
+}

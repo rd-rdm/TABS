@@ -1,0 +1,12 @@
+-r requirements.txt
+torch-npu==2.1.0.post8
+# Python dependencies required by the CANN 8.3 TBE compiler in a fresh venv.
+absl-py==2.1.0
+attrs==24.2.0
+cloudpickle==3.0.0
+decorator==5.1.1
+ml-dtypes==0.5.1
+protobuf==4.25.4
+psutil==6.0.0
+scipy==1.13.1
+tornado==6.4.1

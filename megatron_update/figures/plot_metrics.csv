@@ -1,0 +1,6 @@
+key,label,logged_points,last_logged_step,train_time_hours,tail_loss_median,steady_step_ms,steady_optimizer_inner_ms,steady_tflops,mfu_proxy_pct,framework_peak_mb,external_hbm_peak_mb,nan_reported,skipped_reported
+adamw_nozero,adamw_nozero_lr0.001_12b,572,5720,4.302383055555557,2.9569485,2706.2,17.14,120.7,30.175,46416.33935546875,53084.0,0,0
+adam_zero_mid1,adam_zero_mid1_lr1e-3_12b,572,5720,4.211691111111115,2.9530255,2647.8,1.95,123.4,30.85,39807.85546875,,0,0
+muon_splitqkv_tpna_zero_elemdup,muon_splitqkv_tpna_zero_elemdup,572,5720,4.529062777777778,2.8514515,2846.9,194.925,114.8,28.7,39736.8212890625,45875.0,0,0
+muon_splitqkv_tpna_zero_ownerroute,muon_splitqkv_tpna_zero_ownerroute,572,5720,4.252299722222216,2.8512685,2673.0,23.95,122.2,30.55,39737.7880859375,45875.0,0,0
+muon_splitqkv_tpna_zero_layerwise,muon_splitqkv_tpna_zero_layerwise,572,5720,4.238187500000004,2.8513025,2665.5,10.19,122.6,30.65,40418.49755859375,46531.0,0,0

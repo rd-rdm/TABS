@@ -1,0 +1,14 @@
+{
+  "loss_curves_raw.png": "Original suite report: measured training/validation curves for 12 trials.",
+  "training_loss_display.png": {
+    "kind": "presentation_only",
+    "initial_anchor": [
+      0,
+      13
+    ],
+    "initial_anchor_is_measured": false,
+    "first_retained_training_step": 20000,
+    "smoothing": "Gaussian sigma=4000 steps with cubic connecting segments",
+    "use_for_numerical_comparison": false
+  }
+}

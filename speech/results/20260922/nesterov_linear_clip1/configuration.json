@@ -1,0 +1,40 @@
+{
+  "optimizer": "nesterov",
+  "seed": 42,
+  "training_policy": {
+    "clip_error_if_nonfinite": true,
+    "clip_foreach": false,
+    "clipping_position": "after_ddp_backward_before_optimizer",
+    "effective_optimizer_values": {
+      "aux_dropout_rate": 0.1,
+      "beta1": 0.984057,
+      "decay_steps_factor": 0.924988,
+      "dropout_rate": 0.1,
+      "end_factor": 0.01,
+      "gradient_clip_norm": 1.0,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.022941,
+      "warmup_factor": 0.05,
+      "weight_decay": 2.4e-07
+    },
+    "gradient_clip_norm": 1.0,
+    "scheduler_class": "LambdaLR"
+  },
+  "limits": {
+    "eval_max_batches": null,
+    "eval_period_seconds": 2400.0,
+    "max_steps": null,
+    "max_training_seconds": 101780.0,
+    "scheduler_target_steps": 99999
+  },
+  "device": {
+    "kind": "npu",
+    "device_name": "Ascend910_9392",
+    "precision": "fp32",
+    "torch_npu_version": "2.10.0.post2",
+    "torch_version": "2.10.0+cpu"
+  },
+  "world_size": 16,
+  "model_parameter_count": 32321792,
+  "continuation": {}
+}

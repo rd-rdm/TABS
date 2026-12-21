@@ -1,0 +1,18 @@
+schema_version: 1
+name: adamw
+freeze_status: user_approved_isqrt_keep_peak_trial
+implementation: torch_adamw_historical_semantics
+source_commit: 7970388e739aca7612672ed3f931ca8e007605b5
+source_file: reference_algorithms/target_setting_algorithms/pytorch_adamw.py
+configuration_source: v18_adamw_peak_preserved_user_approved_isqrt_warmup10k
+learning_rate: 0.002106913873888147
+beta1: 0.8231189937738506
+beta2: 0.8774571227688758
+epsilon: 1.0e-8
+weight_decay: 0.27590534177690645
+warmup_steps: 10000
+scheduler: linear_warmup_inverse_sqrt
+dropout_rate: 0.1
+aux_dropout_rate: 0.1
+label_smoothing: 0.0
+notes: "Independent 2026-09-09 seed42 trial: preserve the v18 peak and all non-scheduler optimizer values; 10000-update warmup then inverse-square-root decay. No endpoint, floor, warm restart or checkpoint initialization. Old source/config/results remain intact for rollback; not full paper or formal reproduction."

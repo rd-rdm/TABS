@@ -1,0 +1,3 @@
+* -text
+code/frozen/** whitespace=-blank-at-eof
+*.csv whitespace=cr-at-eol

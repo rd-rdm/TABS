@@ -1,0 +1,19 @@
+schema_version: 1
+name: nesterov
+freeze_status: user_approved_row11_clip1_fullwer_candidate
+implementation: torch_sgd_nesterov_historical_semantics
+source_commit: 27774a6e5cb4c0f9a879bf7216306306da3e2ebc
+source_file: reference_algorithms/target_setting_algorithms/pytorch_nesterov.py
+configuration_source: paper_table_31_row_11_with_user_approved_clip1_fullwer
+candidate:
+  learning_rate: 0.022941
+  beta1: 0.984057
+  weight_decay: 2.40e-7
+  warmup_factor: 0.05
+  decay_steps_factor: 0.924988
+  end_factor: 0.01
+  dropout_rate: 0.1
+  aux_dropout_rate: 0.1
+  label_smoothing: 0.0
+  gradient_clip_norm: 1.0
+notes: "2026-09-08 user-approved fresh seed42 full-WER run of the stable bounded phase-B configuration. Same row11 values and clip1.0, no diagnostic step bound. Full-WER outcome unknown; not external formal certification or an unchanged public configuration."

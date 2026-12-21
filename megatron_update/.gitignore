@@ -1,0 +1,22 @@
+# Local OS/editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+
+# Local datasets, checkpoints, and training outputs
+/dataset/
+/datasets/
+**/checkpoints/
+**/logs/
+**/wandb/
+*.ckpt
+*.pt
+*.pth
+*.safetensors

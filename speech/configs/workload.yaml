@@ -1,0 +1,57 @@
+schema_version: 1
+name: librispeech_conformer_ctc_algoperf_2023
+source_snapshot: 27774a6e5cb4c0f9a879bf7216306306da3e2ebc
+sample_rate_hz: 16000
+global_batch_size: 256
+step_hint: 133333
+target_setting_step_hint: 99999
+max_runtime_sec: 101780
+eval_period_sec: 2400
+targets:
+  validation_wer: 0.078477
+  test_wer: 0.046973
+splits:
+  train:
+    names: [train-clean-100, train-clean-360, train-other-500]
+    raw_examples: 281241
+    effective_examples: 263838
+  validation:
+    names: [dev-clean, dev-other]
+    raw_examples: 5567
+    effective_examples: 5348
+  test:
+    names: [test-clean]
+    raw_examples: 2620
+    effective_examples: 2472
+filtering:
+  max_audio_samples: 320000
+  max_transcript_characters: 256
+  max_target_tokens: 256
+  truncate: false
+tokenizer:
+  kind: sentencepiece_unigram
+  vocab_size: 1024
+  training_split: train-clean-100
+  max_corpus_characters: 10000000
+  add_bos: false
+  add_eos: true
+  reverse: false
+  blank_id: 0
+model:
+  encoder_dim: 512
+  num_attention_heads: 8
+  num_encoder_layers: 4
+  convolution_kernel_size: 5
+  feed_forward_expansion_factor: 4
+  attention_dropout_rate: 0.0
+  attention_residual_dropout_rate: 0.1
+  conv_residual_dropout_rate: 0.0
+  feed_forward_dropout_rate: 0.0
+  feed_forward_residual_dropout_rate: 0.1
+  input_dropout_rate: 0.1
+  batch_norm_momentum: 0.999
+  batch_norm_epsilon: 0.001
+  use_specaug: true
+  initialization: xavier_uniform
+  loss: ctc
+  decoder: greedy_ctc

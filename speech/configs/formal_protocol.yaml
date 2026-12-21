@@ -1,0 +1,21 @@
+schema_version: 1
+mode: formal
+status: draft_until_all_gates_pass
+optimizer_order: [adamw, nadamw, nesterov, heavy_ball]
+seeds: [42, 1234, 2027, 3407, 4567]
+nodes: [node-a, node-b]
+processes_per_node: 8
+world_size: 16
+runs_per_optimizer: 5
+execution: serial
+run_order: first_seed_then_remaining_by_optimizer
+median_rank: 3
+failure_time_value: INF
+require_unique_frozen_optimizer_config: true
+require_clean_formal_output_directory: true
+require_data_manifest_match: true
+require_environment_manifest_match: true
+require_model_signature_match: true
+require_hardware_gate: true
+hardware_claim_to_verify: "16 logical Ascend devices; physical board equivalence requires independent verification"
+scored_time_excludes_evaluation: true

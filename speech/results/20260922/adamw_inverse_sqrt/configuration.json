@@ -1,0 +1,49 @@
+{
+  "optimizer": "adamw",
+  "seed": 42,
+  "training_policy": {
+    "clip_error_if_nonfinite": null,
+    "clip_foreach": null,
+    "clipping_position": null,
+    "effective_optimizer_values": {
+      "aux_dropout_rate": 0.1,
+      "beta1": 0.8231189937738506,
+      "beta2": 0.8774571227688758,
+      "configuration_source": "v18_adamw_peak_preserved_user_approved_isqrt_warmup10k",
+      "dropout_rate": 0.1,
+      "epsilon": 1e-08,
+      "freeze_status": "user_approved_isqrt_keep_peak_trial",
+      "implementation": "torch_adamw_historical_semantics",
+      "label_smoothing": 0.0,
+      "learning_rate": 0.002106913873888147,
+      "name": "adamw",
+      "notes": "Independent 2026-09-09 seed42 trial: preserve the v18 peak and all non-scheduler optimizer values; 10000-update warmup then inverse-square-root decay. No endpoint, floor, warm restart or checkpoint initialization. Old source/config/results remain intact for rollback; not full paper or formal reproduction.",
+      "scheduler": "linear_warmup_inverse_sqrt",
+      "schema_version": 1,
+      "source_commit": "7970388e739aca7612672ed3f931ca8e007605b5",
+      "source_file": "reference_algorithms/target_setting_algorithms/pytorch_adamw.py",
+      "warmup_steps": 10000,
+      "weight_decay": 0.27590534177690645
+    },
+    "gradient_clip_norm": null,
+    "learning_rate_semantics": "learning_rate_used is this update; learning_rate is the next update",
+    "scheduler_class": "InverseSqrtWarmupLR"
+  },
+  "limits": {
+    "eval_max_batches": null,
+    "eval_period_seconds": 2400.0,
+    "max_steps": null,
+    "max_training_seconds": 101780.0,
+    "scheduler_target_steps": null
+  },
+  "device": {
+    "kind": "npu",
+    "device_name": "Ascend910_9392",
+    "precision": "fp32",
+    "torch_npu_version": "2.10.0.post2",
+    "torch_version": "2.10.0+cpu"
+  },
+  "world_size": 16,
+  "model_parameter_count": 32321792,
+  "continuation": {}
+}
