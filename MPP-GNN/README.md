@@ -1,145 +1,145 @@
 # MPP-GNN: GCN Optimizer Benchmark on OGBG-molpcba (Ascend NPU)
 
-[← 返回 AI 训练算法测试基准首页](../README.md)
+[← Back to AI Training Algorithm Benchmark Home](../README.md)
 
-## 1. 任务简介
+## 1. Task Overview
 
-本任务聚焦于使用图卷积神经网络（GCN）在 **OGBG-molpcba** 数据集上进行多标签二分类任务，比较不同优化器（AdamW、NAdamW、Nesterov、Heavy Ball）在多 NPU 并行环境下的性能差异。
+This task evaluates a Graph Convolutional Network (GCN) on multi-label binary classification using the **OGBG-molpcba** dataset, comparing **AdamW**, **NAdamW**, **Nesterov**, and **Heavy Ball** in a multi-NPU distributed environment.
 
-[GCN 配置](configs/gcn/adamW.yaml)将任务设为多标签分类。[损失函数](GNNPlus/loss/multilabel_classification_loss.py)过滤缺失标签后，使用 `BCEWithLogitsLoss` 计算二元交叉熵。评估时比较平均精度（AP，越高越好）随训练轮数的变化和最终表现。
+The [GCN config](configs/gcn/adamW.yaml) configures multi-label classification. The [loss function](GNNPlus/loss/multilabel_classification_loss.py) masks missing labels and computes binary cross-entropy via `BCEWithLogitsLoss`. Evaluation compares Average Precision (AP, higher is better) across epochs and at convergence.
 
-## 2. 数据集
+## 2. Dataset
 
-**ogbg-molpcba** 来自 Open Graph Benchmark (OGB)，由 PubChem BioAssay 中抽样得到。
+**ogbg-molpcba** is from the Open Graph Benchmark (OGB), sampled from PubChem BioAssay.
 
-- 每个图表示一个分子，节点 = 原子，边 = 化学键
-- 节点特征：9 维（原子序数、手性、形式电荷等）
-- 边特征：3 维（键类型、立体化学、共轭性）
-- 数据集在首次运行时自动下载（约 2GB）
+- Each graph represents a molecule (nodes = atoms, edges = chemical bonds).
+- Node features: 9-dimensional (atomic number, chirality, formal charge, etc.).
+- Edge features: 3-dimensional (bond type, stereochemistry, conjugation).
+- Automatically downloaded on the first run (~2 GB).
 
 ![](./images/1.png)
 ![](./images/2.png)
 
-## 3. 模型架构
+## 3. Model Architecture
 
-GCN 信息传递公式：
+GCN message-passing equation:
 
 $$h_v^l=\sigma\left(\sum_{u \in \mathcal{N}(v) \cup\{v\}} \frac{1}{\sqrt{\hat{d}_u \hat{d}_v}} h_u^{l-1} W^l\right)$$
 
-- 10 层 GCN，隐藏维度 512，mean pooling
-- Batch size 512，100 epochs，cosine warmup scheduler
-- 分布式训练（HCCL 后端，SyncBatchNorm）
+- 10-layer GCN, hidden dimension 512, mean pooling.
+- Batch size 512, 100 epochs, cosine warmup scheduler.
+- Distributed training with HCCL backend and `SyncBatchNorm`.
 
-## 4. 优化器参数
+## 4. Optimizer Hyperparameters
 
 | Optimizer | weight_decay | lr | momentum | beta1 | beta2 |
-|-----------|-------------|------|----------|-------|-------|
+| --- | --- | --- | --- | --- | --- |
 | AdamW | 1e-5 | 0.0005 | N/A | 0.9 | 0.999 |
 | NAdamW | 1e-5 | 0.001 | N/A | 0.9 | 0.999 |
 | Nesterov | 1.29e-7 | 2.5 | 0.9449 | N/A | N/A |
-| Heavy Ball（SGDM） | 1e-5 | 0.5 | 0.9 | N/A | N/A |
+| Heavy Ball (SGDM) | 1e-5 | 0.5 | 0.9 | N/A | N/A |
 
-## 5. 一键运行
+## 5. One-Click Run
 
-### 环境要求
+### Requirements
 
-- **硬件**：昇腾 Ascend 910 NPU（至少 2 卡）
-- **软件**：Docker、Ascend Driver + CANN（主机已安装）、Ascend Docker Runtime
-- **网络**：首次运行需要互联网（下载数据集）；若使用 Dockerfile 构建方式，还需下载依赖包
+- **Hardware**: Huawei Ascend 910 NPU (at least 2 cards).
+- **Software**: Docker, host Ascend Driver + CANN, Ascend Docker Runtime.
+- **Network**: Internet access is needed on the first run to download the dataset (and dependencies if building from Dockerfile).
 
-### 快速开始
+### Quick Start
 
 ```bash
-# 克隆仓库
-git clone https://openi.pcl.ac.cn/TABS/algorithm_benchmark.git
-cd algorithm_benchmark/MPP-GNN
+# Clone the repository
+git clone https://github.com/rd-rdm/TABS.git
+cd TABS/MPP-GNN
 
-# 一键运行（默认使用 NPU 4,5，运行全部 4 个优化器）
+# Run all 4 optimizers (defaults to NPU 4,5)
 bash run_all.sh
 
-# 自定义 NPU 和优化器
+# Customize NPU devices and optimizers
 bash run_all.sh 0,1 adamW,ball,nadamW,nesterov
 ```
 
-### 两种部署方式
+### Two Deployment Modes
 
-#### 方式 A：预构建镜像（推荐，开箱即用）
+#### Option A: Prebuilt Image (Recommended, Ready to Run)
 
-将预构建的 Docker 镜像文件 `zlg-gnnplus-v1.tar.gz` 放入 `docker-env/` 目录：
+Place the prebuilt Docker image archive `zlg-gnnplus-v1.tar.gz` into `docker-env/`:
 
-```
+```text
 MPP-GNN/docker-env/zlg-gnnplus-v1.tar.gz
 ```
 
-`run_all.sh` 会自动检测并加载该镜像。镜像内已预装全部 Python 依赖（PyTorch、torch_npu、PyG 及其扩展），**无需编译，启动即用**。
+`run_all.sh` automatically detects and loads this image. All Python dependencies (PyTorch, `torch_npu`, PyG, and extensions) are preinstalled—**no compilation required**.
 
-#### 方式 B：从 Dockerfile 构建（需联网，首次约 15 分钟）
+#### Option B: Build from Dockerfile (Requires Internet, ~15 min first time)
 
-如果 `docker-env/` 下没有镜像文件，脚本会自动从 `Dockerfile` 构建基础镜像，然后在首次运行时安装所有 Python 依赖并从源码编译 PyG 扩展。后续运行会复用已安装的环境。
+If no image archive is present in `docker-env/`, the script builds the base image from `Dockerfile`, installs all Python dependencies on first run, and compiles PyG extensions from source. Subsequent runs reuse the installed environment.
 
-### 运行流程
+### Execution Pipeline
 
-`run_all.sh` 自动完成以下步骤：
+`run_all.sh` automates the following steps:
 
-1. **Docker 镜像**：加载预构建镜像 或 从 Dockerfile 构建
-2. **启动容器**：挂载主机 Ascend 驱动和 CANN 工具包
-3. **Python 环境**：检测镜像内是否已有依赖，若无则自动安装
-4. **下载数据集**：自动下载 ogbg-molpcba（首次约 2-3 分钟）
-5. **训练实验**：依次运行 4 个优化器配置，生成结果和对比图
+1. **Docker Image**: Loads the prebuilt image or builds from `Dockerfile`.
+2. **Container Launch**: Mounts host Ascend drivers and CANN toolkit.
+3. **Python Environment**: Checks for installed dependencies and installs them if missing.
+4. **Dataset Download**: Automatically downloads `ogbg-molpcba` (~2–3 min first time).
+5. **Training**: Runs all 4 optimizer configs sequentially and generates results and comparison plots.
 
-### 输出
+### Outputs
 
-- `results_adamW/`, `results_ball/`, `results_nadamW/`, `results_nesterov/` — 训练结果
-- `log_*.txt` — 训练日志
-- `optimizer_train_ap_comparison.png` — AP 对比图
+- `results_adamW/`, `results_ball/`, `results_nadamW/`, `results_nesterov/` — training outputs
+- `log_*.txt` — training logs
+- `optimizer_train_ap_comparison.png` — AP comparison plot
 
-## 6. 项目结构
+## 6. Project Structure
 
-```
+```text
 MPP-GNN/
-├── run_all.sh              # 一键运行脚本
-├── main.py                 # 训练入口
-├── draw_test_ap.py         # 结果可视化
-├── setup.py                # 包安装配置
+├── run_all.sh              # One-click runner script
+├── main.py                 # Training entry point
+├── draw_test_ap.py         # Result visualization
+├── setup.py                # Package installation config
 ├── docker-env/
-│   ├── Dockerfile          # Docker 镜像定义（方式 B）
-│   └── zlg-gnnplus-v1.tar.gz  # 预构建镜像（方式 A，需自行放入）
-├── configs/gcn/            # 优化器配置文件
+│   ├── Dockerfile          # Docker image definition (Option B)
+│   └── zlg-gnnplus-v1.tar.gz  # Prebuilt image (Option A, user-supplied)
+├── configs/gcn/            # Optimizer config files
 │   ├── adamW.yaml
 │   ├── ball.yaml
 │   ├── nadamW.yaml
 │   └── nesterov.yaml
-├── GNNPlus/                # 核心模型代码
-│   ├── encoder/            # 节点/边编码器
-│   ├── layer/              # GCN 层实现
-│   ├── optimizer/          # 自定义优化器
-│   ├── train/              # 训练循环
+├── GNNPlus/                # Core model code
+│   ├── encoder/            # Node/edge encoders
+│   ├── layer/              # GCN layer implementations
+│   ├── optimizer/          # Custom optimizers
+│   ├── train/              # Training loop
 │   └── ...
-├── images/                 # 文档图片
-└── unittests/              # 单元测试
+├── images/                 # Documentation images
+└── unittests/              # Unit tests
 ```
 
-## 7. 测试结果
+## 7. Test Results
 
-![四种优化器的 AP 对比](./images/4.png)
+![AP comparison across four optimizers](./images/4.png)
 
-- **AdamW**：表现最好，AP 稳定在 ~0.27，收敛平稳
-- **Heavy Ball**：早期波动较大，后期稳定在 ~0.26
-- **Nesterov**：收敛速度快，表现接近 AdamW
-- **NAdamW**：提升速度最慢，最终 AP 值较低
+- **AdamW**: Best overall, stabilizing at AP ~0.27 with smooth convergence.
+- **Heavy Ball**: Higher early oscillation, stabilizing at AP ~0.26.
+- **Nesterov**: Fast convergence, performance close to AdamW.
+- **NAdamW**: Slowest improvement and lowest final AP.
 
-## 8. 技术细节
+## 8. Technical Details
 
-- 基于 [GraphGym](https://github.com/snap-stanford/GraphGym) 框架（PyG 集成版）
-- 分布式训练使用 `torchrun` + HCCL 后端
-- NPU 适配通过 `torch_npu` + `transfer_to_npu` 实现
-- PyG 扩展（torch_scatter/sparse/cluster）从源码编译以支持 aarch64
-- 仅 rank 0 保存结果，避免多卡输出冲突
+- Built on [GraphGym](https://github.com/snap-stanford/GraphGym) (PyG integration).
+- Distributed training via `torchrun` + HCCL backend.
+- NPU adaptation via `torch_npu` + `transfer_to_npu`.
+- PyG extensions (`torch_scatter`, `torch_sparse`, `torch_cluster`) compiled from source for `aarch64`.
+- Only rank 0 writes outputs to avoid multi-NPU write conflicts.
 
-### 依赖版本
+### Dependency Versions
 
-| 包 | 版本 |
-|---|---|
+| Package | Version |
+| --- | --- |
 | torch | 2.1.0 |
 | torchvision | 0.16.0 |
 | torch_npu | 2.1.0.post8 |

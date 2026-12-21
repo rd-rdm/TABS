@@ -1,22 +1,22 @@
-# Qwen3-0.6B 稠密语言模型预训练
+# Qwen3-0.6B Dense Language Model Pretraining
 
-[← 返回 AI 训练算法测试基准首页](../README.md)
+[← Back to AI Training Algorithm Benchmark Home](../README.md)
 
-在昇腾 NPU 上使用 C4 语料进行自回归语言建模，比较不同优化器的收敛曲线和训练效率。模型结构、超参数、运行环境与原实验分析见[优化器性能评测报告](code/README.md)。
+Autoregressive language modeling on the C4 corpus using Huawei Ascend NPUs to compare the convergence curves and training efficiency of different optimization algorithms. See the [Optimizer Performance Evaluation Report](code/README.md) for architecture details, hyperparameters, environment setup, and analysis.
 
-## 运行入口
+## How to Run
 
-1. 在 [code/](code/) 目录按报告中的环境版本准备 MindSpeed-LLM 和依赖。准备好 C4 文本与分词器，用 [preprocess_data.py](code/preprocess_data.py) 转换为训练可读的索引数据。
-2. 检查 [0.6B 预训练示例](code/examples/mcore/qwen3/pretrain_qwen3_0point6b_4K_ptd.sh) 的数据前缀、分词器位置、并行配置和输出路径。该脚本默认序列长度为 4,096，训练 2,000 步，复现实验时需逐项核对原始配置。
-3. 配置完成后，在仓库根目录执行以下命令。
+1. Under [code/](code/), install MindSpeed-LLM and dependencies matching the versions in the report. Prepare the C4 corpus and tokenizer, then convert them to indexed binary files using [preprocess_data.py](code/preprocess_data.py).
+2. Review the data prefix, tokenizer path, parallelism settings, and output path in the [0.6B pretraining script](code/examples/mcore/qwen3/pretrain_qwen3_0point6b_4K_ptd.sh). By default it uses sequence length 4,096 for 2,000 steps; verify every setting against the original config when reproducing.
+3. Once configured, run from the repository root:
 
 ```bash
 cd qwen3_dense/code
 bash examples/mcore/qwen3/pretrain_qwen3_0point6b_4K_ptd.sh
 ```
 
-## 评测与记录
+## Evaluation and Logs
 
-[评测报告](code/README.md)将测试集 LM Loss ≤ 3.0 设为目标。比较达标时间时，需有对应测试集的实际评估记录。训练损失和验证损失不能代替测试集指标。
+The [evaluation report](code/README.md) sets test LM Loss ≤ 3.0 as the convergence target. Fair time-to-target comparisons require actual test-set evaluations—training loss and validation loss cannot substitute for test metrics.
 
-[随仓库提供的日志](result/train_mcore_qwen3_0point6b_mbs40_gbs_1280_tp4pp2.log)记录至第 5,420 步，计划步数为 7,000 步。该文件可用于核对部分训练过程，单凭它无法复算报告中全部优化器的最终结果。
+The [included training log](result/train_mcore_qwen3_0point6b_mbs40_gbs_1280_tp4pp2.log) records progress up to step 5,420 of a planned 7,000-step run. It is useful for inspecting part of the training trajectory, but alone is insufficient to recompute all final optimizer metrics in the report.

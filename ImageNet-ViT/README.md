@@ -1,53 +1,57 @@
-# ViT-B/32 在 ImageNet-1K 上的图像分类
+# ViT-B/32 Image Classification on ImageNet-1K
 
-[← 返回 AI 训练算法测试基准首页](../README.md)
+[← Back to AI Training Algorithm Benchmark Home](../README.md)
 
-## 测试任务简介
+## Task Overview
 
-本测试任务旨在基于 PyTorch 框架的 ViT 项目，构建一个高性能的图像分类模型。目标是实现输入图像到对应类别的自动识别，覆盖数据处理、模型搭建、训练优化、性能评估全流程。任务基于 ImageNet 数据集，对于基于 Vision Transformer 的分类模型进行系统性的训练与测评。该任务设定的收敛判定标准为：在验证集上，当模型的 Top-1 分类准确率曲线趋于稳定且达到预期性能水平，即认为模型充分收敛，并记录对应的训练周期与计算时间。
-Vision Transformer（ViT）作为一种革命性的视觉模型架构，其训练动态和优化算法选择对最终性能具有决定性影响。然而，ViT独特的结构（如大量Self-Attention和LayerNorm层）对优化算法提出了不同于传统卷积网络的挑战。为系统评估不同优化算法在ViT模型训练上的效能，本测评基准旨在对比分析AdamW、NAdamW、sgd with Momentum（sgdM）及sgd with Nesterov acceleration（Nesterov）四种主流优化算法，在ImageNet数据集上训练ViT模型的收敛速度、稳定性及最终精度，从而为ViT模型的优化策略选择提供实证依据。
+This benchmark task builds a high-performance image classification model based on a PyTorch implementation of Vision Transformer (ViT), covering the complete pipeline of data preprocessing, model construction, training optimization, and evaluation on ImageNet-1K. Convergence is assessed on the validation set when the Top-1 accuracy curve stabilizes and reaches the expected performance level, recording the corresponding epochs and compute time.
 
-![图1](p1.png)
+As a landmark vision architecture, ViT's training dynamics and final performance are strongly sensitive to optimizer choice. Its extensive use of Self-Attention and LayerNorm layers poses optimization challenges distinct from traditional convolutional networks. To systematically evaluate optimization algorithms for ViT training, this benchmark compares **AdamW**, **NAdamW**, **SGD with Momentum (sgdM)**, and **SGD with Nesterov acceleration (Nesterov)** on ImageNet-1K in terms of convergence speed, stability, and final accuracy.
 
-## 数据集介绍
-本基准使用 ImageNet-1K 数据集。
+![Figure 1](p1.png)
 
-- 诞生背景：该数据集由斯坦福大学李飞飞教授团队发起收集，旨在为计算机视觉研究提供大规模、高质量的数据支撑，以推动目标识别和图像分类领域的发展。ImageNet数据集以及基于其举办的ImageNet大规模视觉识别挑战赛（ILSVRC），是驱动过去十年深度学习（特别是卷积神经网络CNN）革命性突破的最重要催化剂之一。
+## Dataset
 
-- 数据内容与多样性。如图1，ImageNet数据集中的图片描绘了现实世界的丰富性，涵盖了各类物体、场景、动植物等。其多样性体现在：视角多变：同一物体有不同拍摄角度；背景复杂：物体常出现在复杂、杂乱的背景中；光照条件各异：包含不同光照、阴影下的图片。
+This benchmark uses the **ImageNet-1K** dataset.
 
-![图2](p2.png)
+- **Background**: Created by Prof. Fei-Fei Li's group at Stanford University to provide large-scale, high-quality labeled data for computer vision research. ImageNet and the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) were major catalysts behind deep learning breakthroughs over the past decade.
+- **Content & Diversity**: As shown in Figure 1, ImageNet images capture real-world diversity across objects, scenes, animals, and plants, with variations in viewpoint, complex cluttered backgrounds, and diverse lighting and shadow conditions.
 
-- 本基准测试采用ILSVRC-2012数据集的通用配置，详细统计信息如表1所示。鉴于官方测试集标签未公开，我们使用包含5万张图像的验证集作为测试集以评估模型性能。为抑制过拟合、提升模型泛化能力，训练过程中采用了严格的数据增强策略，包括随机水平翻转、随机裁剪、CutMix及随机擦除等。
+![Figure 2](p2.png)
 
-| 用途 | 样本类别数 | 样本数量 |
-|------|------------|----------|
-| 训练集 | 1000 类 | 约 128 万 |
-| 验证集 | 1000 类 | 5 万 |
+- This benchmark follows the standard ILSVRC-2012 setup summarized below. Since official test labels are private, the 50,000-image validation set is used to evaluate model performance. Strong data augmentation is applied during training—including random horizontal flipping, random cropping, CutMix, and random erasing—to mitigate overfitting and improve generalization.
 
+| Split | Classes | Images |
+| --- | --- | --- |
+| Training | 1,000 | ~1.28M |
+| Validation | 1,000 | 50,000 |
 
-## 模型架构介绍
-本基准采用了Vision Transformer（ViT）模型，将图像处理问题转化为序列处理问题。ViT是计算机视觉领域的一个里程碑式模型。其最大创新在于首次摒弃了卷积归纳偏置，纯粹依靠基于自注意力机制的Transformer架构，在多个大型图像识别基准上达到了最先进的性能。如图2所示，针对ImageNet数据集中图像尺寸统一、类别粒度细、背景复杂等特点，ViT通过以下流程实现高效建模：
-- 图像分块与嵌入：将输入图像（224×224）划分为多个固定大小的非重叠图像块（本测试的设置为32×32像素），每个图像块经展平和线性投影后转化为高维嵌入向量，将图像信息转化为序列化表示。
-- 序列构建与位置编码：在图像块嵌入序列前添加可学习的类别标记，并引入位置嵌入以保留图像的空间结构信息，使模型能够感知不同图像块之间的相对位置关系。
-- 特征提取：将嵌入序列输入由L层Transformer编码器组成的模块中，每层均包含多头自注意力机制和前馈神经网络，辅以层归一化与残差连接，实现对图像全局上下文的高效建模。
-- 图像分类：从编码器输出中提取类别标记对应的特征向量作为图像整体表示，并通过轻量级MLP分类头映射到ImageNet的1000个类别输出空间，完成分类任务。
-ViT通过将图像表示为块序列并利用Transformer的全局注意力机制，有效捕捉ImageNet数据中复杂的视觉模式和长距离依赖关系，为大规模图像识别任务提供了强有力的建模框架。
+## Model Architecture
 
+This benchmark uses **Vision Transformer (ViT)**, framing image recognition as a sequence modeling problem. Without relying on convolutional inductive bias, ViT leverages pure Transformer self-attention to achieve strong results on large-scale vision benchmarks. As illustrated in Figure 2, the pipeline for 224×224 ImageNet inputs proceeds as follows:
 
-![图3](p3.png)
+- **Patchify & Embedding**: Split each 224×224 input image into non-overlapping fixed-size patches (32×32 pixels in this benchmark), then flatten and linearly project each patch into a high-dimensional embedding vector.
+- **Sequence Construction & Positional Encoding**: Prepend a learnable class token (`[CLS]`) to the patch embedding sequence and add positional embeddings to retain spatial structure.
+- **Feature Extraction**: Pass the sequence through *L* Transformer encoder layers, each consisting of multi-head self-attention, a feed-forward network, layer normalization, and residual connections to capture global context.
+- **Classification**: Extract the final representation of the class token and project it through a lightweight MLP classification head onto the 1,000 ImageNet classes.
 
-## 收敛判定介绍
-本基准考虑训练过程中记录的Top-1准确率（Top1 Accuracy）与测试损失（Test Loss）曲线，对AdamW、NAdamW、sgdM（sgd with Momentum）及Nesterov（sgd with Nesterov acceleration）四种优化算法的收敛性能进行系统性评估。收敛性将从收敛速度与收敛稳定性/最终性能两个关键维度进行综合判定。收敛速度通过模型达到特定性能水平所需的训练周期（Epoch）或计算时间（Time）来衡量。它反映了优化算法初期搜索最优解方向的效率。而收敛稳定性关注训练后期模型性能是否趋于平稳，而最终性能则直接体现了模型优化结果的质量。具体对这两个关键维度的结果分析将在测试结果部分进行讨论。
+![Figure 3](p3.png)
 
-## 测试环境
-本测试所依赖的软件及硬件环境的具体设置如下：
-- 硬件环境。所测试的硬件平台搭载了8张昇腾910NPU，单卡的显存为64GB。
-- 软件环境。系统版本为Huawei Cloud EulerOS 2.0 (aarch64)。执行Python程序所依赖的PyTorch版本为2.1.0；对应的Torch NPU版本为2.1.0.post8；并行训练基于HCCL通信库实现；执行混合精度训练基于Apex模块实现。
+## Convergence Criteria
 
-## 运行方法
+This benchmark tracks **Top-1 Accuracy** and **Test Loss** curves to evaluate the convergence of AdamW, NAdamW, sgdM (SGD with Momentum), and Nesterov (SGD with Nesterov acceleration) along two key dimensions:
 
-原实验平台有 8 张 NPU。复现时需分别核对可用设备和训练程序实际选择的设备。以下示例在已配置 Apex 和昇腾运行环境的节点上，从仓库根目录启动单卡短程训练，数据集应包含 `train/` 和 `val/`。
+- **Convergence Speed**: Measured by the number of epochs or compute time required to reach a target performance level, reflecting early-stage optimization efficiency.
+- **Stability & Final Quality**: Whether late-stage performance plateaus smoothly and the ultimate accuracy achieved.
+
+## Test Environment
+
+- **Hardware**: 8× Huawei Ascend 910 NPUs, 64 GB memory per NPU.
+- **Software**: Huawei Cloud EulerOS 2.0 (aarch64), PyTorch 2.1.0, `torch_npu` 2.1.0.post8, HCCL for distributed communication, and Apex for mixed-precision training.
+
+## How to Run
+
+The original platform had 8 NPUs; verify both available devices and the device selection flags when reproducing. The example below runs a short single-NPU training check from the repository root on a node configured with Apex and Ascend, assuming the dataset directory contains `train/` and `val/`:
 
 ```bash
 cd ImageNet-ViT
@@ -55,42 +59,44 @@ python3 vit_train.py --data_dir ./ImageNet/ --device npu --device_list 0 \
     --gpu 0 --world-size 1 --batch-size 32 --epochs 1 --opt AdamW --amp
 ```
 
-- [单卡脚本](test/train_performance_1p.sh)在多行启动命令中插入了注释，Bash 会提前结束命令。上例直接调用[训练程序](vit_train.py)，仅用于检查流程。
-- [多卡脚本](test/train_performance_8p.sh)的文件名含 `8p`，但当前设置为 `RANK_SIZE=4`，训练程序默认 `--device_list 4,5,6,7`。实际启动进程数由设备列表决定。脚本的 `--data_path` 只检查目录，训练程序读取的是 `--data_dir`，默认 `./ImageNet/`。
+- The [single-NPU script](test/train_performance_1p.sh) contains inline comments inside a multi-line command, causing Bash to terminate the command early. The example above invokes [vit_train.py](vit_train.py) directly for sanity checking.
+- Although the [multi-NPU script](test/train_performance_8p.sh) filename contains `8p`, it currently sets `RANK_SIZE=4` and defaults to `--device_list 4,5,6,7`. The actual number of launched processes is determined by the device list. The script's `--data_path` flag only checks directory existence, whereas the training program reads `--data_dir` (default `./ImageNet/`).
 
-### 训练程序常用参数
+### Common Training Arguments
 
 ```text
---amp                               //是否使用混合精度
---addr                              //主机地址
---seed                              //训练的随机数种子
---workers                           //加载数据进程数
---learning-rate                     //初始学习率
---momentum                          //动量
---weight-decay                      //权重衰减
---print-freq                        //打印周期
---device                            //使用npu还是gpu
---dist-backend                      //通信后端
---epochs                            //训练轮数
---batch-size                        //训练批次大小
---gpu                               //设备列表中的进程索引
---rank                              //分布式训练节点编号
---dist-url                          //启用分布式训练网址
---multiprocessing-distributed       //是否使用多卡训练
---world-size                        //分布式训练节点数量
+--amp                               // Enable mixed precision
+--addr                              // Host address
+--seed                              // Random seed
+--workers                           // Number of data loading workers
+--learning-rate                     // Initial learning rate
+--momentum                          // Momentum
+--weight-decay                      // Weight decay
+--print-freq                        // Logging interval
+--device                            // Device type (npu or gpu)
+--dist-backend                      // Distributed communication backend
+--epochs                            // Number of training epochs
+--batch-size                        // Training batch size
+--gpu                               // Process index within device list
+--rank                              // Node rank for distributed training
+--dist-url                          // URL for initializing distributed training
+--multiprocessing-distributed       // Enable multi-NPU training
+--world-size                        // Number of distributed nodes
 ```
 
-训练完成后，权重文件保存在当前路径下，并输出模型训练精度和性能信息。
+After training completes, checkpoints are saved in the current directory and accuracy/performance metrics are printed.
 
-## 测试结果
-在前述的测试环境中，本基准给出VIT模型在ImageNet数据集上的测试结果，对于每个测试任务选取了表现最好的超参数设置，并更换多组随机种子进行重复训练，最终取多次训练结果的中位值。测试结果见图 4、图 5。
+## Test Results
 
-- 收敛状态判定。观察所有曲线在训练后期的表现可见：对于完整训练500个epoch的sgdM和Nesterov，其在Epoch 400-500区间的准确率曲线斜率已变得非常平缓，性能提升微乎其微，测试损失曲线也趋于平坦。这表明二者在训练结束时已充分接近其收敛状态。对于训练至300个epoch的AdamW和NAdamW，其准确率与损失曲线在训练末期（约Epoch 250-300）同样呈现出明显的平稳化趋势，性能增速显著放缓。这表明在给定的训练周期内，它们也已达到或逼近了当前配置下的性能平台。总之，所有优化算法在各自的最大训练周期内均已表现出明确的收敛迹象，训练过程可以终止。
-- 综合性能判定。综合以上分析，我们对四种算法的收敛性能做出如下判定：
-    - AdamW：综合性能最优。它同时具备了最快的收敛速度和最高的最终准确率（约74.2%），表现出卓越的优化效率与效果，是本测评中最推荐的算法。
-    - NAdamW：性能次优。其收敛速度与AdamW相当，但最终准确率略低，可能与其中引入的Nesterov动量的具体动力学特性有关，但仍显著优于传统的动量方法。
-    - sgdM：表现平稳但效率较低。其收敛速度较慢，最终性能也有限，但在整个训练过程中未出现剧烈波动，收敛行为稳健。
-    - Nesterov：在本实验配置下综合表现不佳。无论是收敛速度还是最终性能，均显著落后于其他三者。
-- 结果成因分析。可以看到，sgdM与Nesterov无论在收敛速度还是最终达到的Top-1 Accuracy上，均显著落后于AdamW与NAdam。这一性能差距主要源于ViT模型独特架构与不同优化算法内在机制之间的适配性差异。ViT模型主要由Self-Attention和LayerNorm层构成，这类结构容易导致网络中不同层或参数组的梯度分布差异巨大（即梯度方差较大）。在此背景下，SGD类算法（sgdM、Nesterov）采用统一的全局学习率，难以适应ViT模型中各层梯度差异显著的特点。梯度较大的参数容易因更新步长过大而导致训练震荡，而梯度较小的参数则因更新缓慢而学习不足。这种适应性欠缺限制了收敛效率，反映在图中即为二者曲线上升缓慢、最终精度偏低。而Adam类优化算法（AdamW、NAdamW）通过自适应学习率机制，为不同梯度特性的参数动态调整更新步长：对平缓梯度适当放大，对剧烈梯度进行约束。这种精细化调节显著提升了训练稳定性和收敛速度，使其能够高效探索ViT复杂的损失空间，从而在图中表现出更快收敛和更优精度。
-![图4](p4.png)
-![图5](p5.png)
+Under the environment described above, each optimizer was tuned for its best hyperparameters and repeated across multiple random seeds, reporting the median results. See Figures 4 and 5.
+
+- **Convergence Status**: For sgdM and Nesterov (trained for 500 epochs), the accuracy slope flattens sharply between epochs 400–500 with minimal gain and flat test loss, indicating convergence. For AdamW and NAdamW (trained for 300 epochs), accuracy and loss similarly plateau around epochs 250–300. All four optimizers exhibit clear convergence within their respective training budgets.
+- **Overall Performance Summary**:
+  - **AdamW**: Best overall performance, with the fastest convergence and highest final Top-1 accuracy (~74.2%).
+  - **NAdamW**: Runner-up; convergence speed matches AdamW, with slightly lower final accuracy—still far ahead of the momentum SGD baselines.
+  - **sgdM**: Stable but inefficient; converges slowly to lower final accuracy without sharp oscillations.
+  - **Nesterov**: Weakest under this setup, lagging behind the other three in both convergence speed and final accuracy.
+- **Analysis**: Both sgdM and Nesterov lag significantly behind AdamW and NAdamW. ViT's Self-Attention and LayerNorm layers produce highly heterogeneous gradient distributions across layers and parameter groups (large gradient variance). SGD-family methods use a single global learning rate, making it difficult to balance large-gradient parameters (prone to oscillation) and small-gradient parameters (slow to learn). Adaptive optimizers (AdamW, NAdamW) dynamically rescale step sizes per parameter—amplifying gentle gradients and constraining steep ones—improving stability, convergence speed, and final accuracy on ViT's loss landscape.
+
+![Figure 4](p4.png)
+![Figure 5](p5.png)

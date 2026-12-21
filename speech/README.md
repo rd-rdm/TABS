@@ -1,143 +1,143 @@
-# LibriSpeech Conformer 语音识别算法测试
+# LibriSpeech Conformer Speech Recognition Benchmark
 
-[← 返回 AI 训练算法测试基准首页](../README.md)
+[← Back to AI Training Algorithm Benchmark Home](../README.md)
 
-本页按“测试任务简介、数据集介绍、模型架构介绍、收敛判定介绍、测试环境、测试结果”六部分说明已完成的语音识别实验。文档更新于2026-09-23，实验记录截至2026-09-22。
+This page documents the completed speech recognition experiments across six sections: Task Overview, Dataset, Model Architecture, Convergence Criteria, Test Environment, and Test Results. Documentation updated on 2026-09-23; experiment records current through 2026-09-22.
 
-**查看最新图：[四算法 seed 42 对比图](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.png)**。图已在第6节直接展示，其中 AdamW 已替换为第498703步恢复、保持原非零学习率的续训结果。
+**Latest figure: [Four-Algorithm Seed 42 Comparison](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.png)**. Shown directly in Section 6, where AdamW uses the continuation branch resumed from step 498,703 holding its original non-zero learning rate.
 
-1. [测试任务简介](#1-测试任务简介)
-2. [数据集介绍](#2-数据集介绍)
-3. [模型架构介绍](#3-模型架构介绍)
-4. [收敛判定介绍](#4-收敛判定介绍)
-5. [测试环境](#5-测试环境)
-6. [测试结果](#6-测试结果)
+1. [Task Overview](#1-task-overview)
+2. [Dataset](#2-dataset)
+3. [Model Architecture](#3-model-architecture)
+4. [Convergence Criteria](#4-convergence-criteria)
+5. [Test Environment](#5-test-environment)
+6. [Test Results](#6-test-results)
 
-## 1. 测试任务简介
+## 1. Task Overview
 
-任务为英文自动语音识别：输入语音，输出对应文本。在 Ascend NPU 上测试 AdamW、NadamW、Nesterov、Heavy Ball（SGDM）四种优化算法，记录训练损失、测试及验证 WER、评估 CTC loss 和纯训练时间。
+This task performs English automatic speech recognition (ASR): mapping audio waveforms to text transcriptions. On Ascend NPU, we evaluate four optimization algorithms—**AdamW**, **NadamW**, **Nesterov**, and **Heavy Ball (SGDM)**—recording training loss, test and validation WER, evaluation CTC loss, and pure training time.
 
-| 项目 | 本次任务 |
+| Item | Task Configuration |
 | --- | --- |
-| 数据集 | LibriSpeech 960 h 的历史筛选版本 |
-| 模型 | Conformer 编码器＋CTC 输出头 |
-| 训练损失 | Connectionist Temporal Classification（CTC） |
-| 精度指标 | Word Error Rate（WER），越低越好 |
-| 解码 | 贪心 CTC 解码，不使用外部语言模型 |
-| 本页展示范围 | 四算法已实际运行的 seed 42 指定分支 |
+| Dataset | Historical filtered version of LibriSpeech 960 h |
+| Model | Conformer encoder + CTC output head |
+| Training Loss | Connectionist Temporal Classification (CTC) |
+| Quality Metric | Word Error Rate (WER), lower is better |
+| Decoding | Greedy CTC decoding, no external language model |
+| Scope Shown Here | Executed seed 42 branches across the four algorithms |
 
-结构思想来自 [Conformer 论文](https://arxiv.org/abs/2005.08100)，任务实现基于 [AlgoPerf 历史代码](https://github.com/mlcommons/algorithmic-efficiency/tree/27774a6e5cb4c0f9a879bf7216306306da3e2ebc/algorithmic_efficiency/workloads/librispeech_conformer)，增加 Ascend 兼容处理和 HCCL 分布式训练。来源和改动见 [provenance/README.md](provenance/README.md)。
+The architecture follows the [Conformer paper](https://arxiv.org/abs/2005.08100), and the implementation builds on [historical AlgoPerf code](https://github.com/mlcommons/algorithmic-efficiency/tree/27774a6e5cb4c0f9a879bf7216306306da3e2ebc/algorithmic_efficiency/workloads/librispeech_conformer) with Ascend compatibility adaptations and HCCL distributed training. See [provenance/README.md](provenance/README.md) for sources and modifications.
 
-本项目使用 Conformer＋CTC，不是原论文 Conformer-Transducer（RNN-T）的完整复现；也不把当前单种子探索结果称为四算法×五种子的完整正式基准。
+This project uses Conformer + CTC rather than a full reproduction of the original Conformer-Transducer (RNN-T) paper, and does not treat these single-seed exploratory runs as a formal 4-algorithm × 5-seed benchmark.
 
-## 2. 数据集介绍
+## 2. Dataset
 
-数据来自 [OpenSLR LibriSpeech](https://www.openslr.org/12/)，为16 kHz英文朗读语音。训练使用 train-clean-100、train-clean-360、train-other-500；验证使用 dev-clean 和 dev-other；测试使用 test-clean。
+Audio comes from [OpenSLR LibriSpeech](https://www.openslr.org/12/) (16 kHz read English speech). Training uses `train-clean-100`, `train-clean-360`, and `train-other-500`; validation uses `dev-clean` and `dev-other`; testing uses `test-clean`.
 
-| 用途 | 原始语句数 | 实际筛选后语句数 |
+| Split | Original Utterances | Filtered Utterances |
 | --- | ---: | ---: |
-| 训练 | 281,241 | 263,838 |
-| 验证 | 5,567 | 5,348 |
-| 测试 | 2,620 | 2,472 |
+| Training | 281,241 | 263,838 |
+| Validation | 5,567 | 5,348 |
+| Test | 2,620 | 2,472 |
 
-沿用历史数据筛选：单条音频不超过320,000个采样点（20秒），转写字符数不超过256，并检查分词后长度；不通过截断凑齐样本。使用在 train-clean-100 转写上训练的 SentencePiece unigram 分词器，词表大小1,024。模型内部提取80维 log-Mel 特征，训练时使用 SpecAugment。
+Following the historical filter: audio length ≤ 320,000 samples (20 s), transcription length ≤ 256 characters, plus tokenized length checks (no truncation). A SentencePiece unigram tokenizer (vocab size 1,024) trained on `train-clean-100` transcripts is used. Inside the model, 80-dimensional log-Mel features are extracted with SpecAugment during training.
 
-**下文“完整评估”指全部筛选后样本。** 测试不包含 test-other，也不等同于原论文未经筛选的全部 test-clean。具体规则见 [configs/workload.yaml](configs/workload.yaml)；数据准备入口为 [scripts/prepare_librispeech.py](scripts/prepare_librispeech.py)。音频、转写、分词器产物和大体积检查点不随仓库发布。
+**Below, "full evaluation" refers to all filtered utterances.** The test split excludes `test-other` and is not identical to the unfiltered `test-clean` in the original paper. Exact rules are in [configs/workload.yaml](configs/workload.yaml); the preparation script is [scripts/prepare_librispeech.py](scripts/prepare_librispeech.py). Audio, transcripts, tokenizer artifacts, and large checkpoints are not committed to this repository.
 
-## 3. 模型架构介绍
+## 3. Model Architecture
 
-计算流程为：16 kHz语音 → log-Mel特征 → 卷积下采样 → 4个Conformer Block → 线性词表输出头 → CTC损失／贪心解码。
+Data flow: 16 kHz audio → log-Mel features → convolutional subsampling → 4 Conformer blocks → linear vocabulary projection → CTC loss / greedy decoding.
 
-| 参数 | 数值 |
+| Parameter | Value |
 | --- | ---: |
-| 编码器层数 | 4 |
-| 编码维度 | 512 |
-| 注意力头数 | 8 |
-| 前馈扩展倍数 | 4 |
-| 卷积核大小 | 5 |
-| 词表大小 | 1,024 |
-| 模型参数量 | 32,321,792 |
+| Encoder layers | 4 |
+| Hidden dimension | 512 |
+| Attention heads | 8 |
+| Feed-forward expansion | 4 |
+| Convolution kernel size | 5 |
+| Vocabulary size | 1,024 |
+| Total parameters | 32,321,792 |
 
-每个Conformer Block包含前馈模块、多头注意力、卷积模块和归一化。四个优化器训练的是同一类语音模型，而不是四种不同模型。四层结构来自历史AlgoPerf工作负载，并非NPU适配时临时删减。
+Each Conformer block contains feed-forward modules, multi-head self-attention, a convolution module, and layer normalization. All four optimizers train the exact same 4-layer architecture inherited from the historical AlgoPerf workload (not reduced for NPU adaptation).
 
-**第6节主图实际使用的学习率方案如下。** 这张表不是仓库默认启动配置表。
+**Actual learning rate schedules used in the main figure (Section 6)** (note: this differs from the repository's default launch configs):
 
-| 算法 | 原峰值学习率 | 主图对应的实际训练分支 |
+| Algorithm | Original Peak LR | Actual Training Branch in Main Figure |
 | --- | ---: | --- |
-| NadamW | 0.001308209823469072 | 9,999步预热，500,000步余弦衰减；第443091步续训，沿原余弦下降至峰值1%后保持，即1.3082098234690721e-05 |
-| AdamW | 0.002106913873888147 | 1,999步预热，500,000步余弦衰减；从归零前第498703步恢复，此后固定保持检查点学习率3.5261731702440425e-08，不重新预热 |
-| Nesterov | 0.022941 | 原线性衰减至非零下限；已运行的row11配置，梯度裁剪范数1.0 |
-| Heavy Ball | 0.130821 | 原线性衰减至非零下限；沿用此前已结束的SGDM运行 |
+| NadamW | 0.001308209823469072 | 9,999 warmup steps, 500,000-step cosine decay; resumed at step 443,091, decaying along the original cosine to a 1% floor (`1.3082098234690721e-05`) and holding |
+| AdamW | 0.002106913873888147 | 1,999 warmup steps, 500,000-step cosine decay; resumed at step 498,703 prior to zeroing, holding checkpoint LR `3.5261731702440425e-08` with no re-warmup |
+| Nesterov | 0.022941 | Linear decay to non-zero floor; `row11` configuration with gradient clipping norm 1.0 |
+| Heavy Ball | 0.130821 | Linear decay to non-zero floor; continuation of the prior SGDM run |
 
-实际配置：[NadamW](results/20260922/nadamw_500k_resume_floor1pct/configuration.json)、[AdamW](results/20260922/adamw_hold498703/configuration.json)、[Nesterov](results/20260922/nesterov_linear_clip1/configuration.json)、[Heavy Ball](results/20260922/heavy_ball_linear_continuation/configuration.json)。公开旧记录中没有保留的配置字段不猜测；对应优化器YAML和来源另见 [configs/optimizers/](configs/optimizers/)。
+Actual configs: [NadamW](results/20260922/nadamw_500k_resume_floor1pct/configuration.json), [AdamW](results/20260922/adamw_hold498703/configuration.json), [Nesterov](results/20260922/nesterov_linear_clip1/configuration.json), [Heavy Ball](results/20260922/heavy_ball_linear_continuation/configuration.json). Fields absent from legacy logs are not guessed; default optimizer YAMLs and provenance are under [configs/optimizers/](configs/optimizers/).
 
-各算法的dropout、正则化和停止历史存在差异，这些结果不能解释为“仅优化器更新公式不同”的严格控制实验。仓库默认NadamW／AdamW配置仍是99,999步余弦降至1%峰值版本；该默认入口不等同于主图续训流程，也不自动支持任意历史检查点恢复。已实际使用的其他调度保留在 [configs/history/](configs/history/)。
+Because dropout, regularization, and stopping histories differ across algorithms, these curves cannot be interpreted as strictly controlled experiments isolating only the optimizer update rule. The repository's default NadamW/AdamW configs remain the 99,999-step cosine-to-1% version and do not automatically replay arbitrary historical resumptions. Other executed schedules are archived in [configs/history/](configs/history/).
 
-## 4. 收敛判定介绍
+## 4. Convergence Criteria
 
-WER为“替换词数＋删除词数＋插入词数”除以参考文本总词数。完整评估先汇总整个数据集的词数，再计算WER，而不是平均各batch的WER。
+WER is computed as `(substitutions + deletions + insertions) / total reference words`. Full evaluation aggregates word counts across the entire split before dividing, rather than averaging per-batch WERs.
 
-本次 NadamW、AdamW 续训采用验证WER平台期停止：
+The NadamW and AdamW continuation runs use validation-WER plateau stopping:
 
-1. 到达各自规定的计数阶段后，以第一次完整验证WER作为记录基准，计数为0。NadamW续训在第500000步后进入计数阶段；AdamW非零保持分支从第498704步起进入该阶段。
-2. 后续验证WER相对上一次有效改善基准下降至少0.0005（0.05个百分点），更新基准并清零计数；否则计数加1。
-3. 连续6次后续完整验证没有有效改善时停止。每次评估间隔约40分钟纯训练时间，因此相当于约4小时无有效改善。
-4. 不设总训练时间、总步数或Test WER达标即停条件。另行保存最低验证WER的检查点，同值选最早一次。
+1. Upon entering the counting phase, the first full validation WER sets the baseline (`count = 0`). NadamW entered counting after step 500,000; AdamW (non-zero hold branch) entered counting from step 498,704.
+2. If a subsequent full validation WER drops by at least 0.0005 (0.05 percentage points) below the active baseline, update the baseline and reset `count = 0`; otherwise increment `count` by 1.
+3. Stop after 6 consecutive full validations without effective improvement. Evaluations occur roughly every 40 minutes of pure training (~4 hours without meaningful improvement).
+4. No hard cap on total time, total steps, or Test WER is enforced. The checkpoint with the lowest validation WER (earliest on ties) is saved separately.
 
-这是约定的工程平台期判据，不是数学收敛证明。NaN、OOM、通信故障等仍算异常，不能记为收敛。最低验证WER检查点与最后一步可能不同，第6节分别列示。
+This is an engineering plateau criterion rather than a mathematical convergence proof. NaN, OOM, and communication errors are treated as failures, not convergence. The best-validation checkpoint and the final step may differ and are reported separately in Section 6.
 
-**历史实验按真实停止原因记录：本图Nesterov触及旧时间上限，Heavy Ball由用户停止，不能事后改称平台期收敛。** 原任务表中的0.046973是WER参考值（4.6973%），不是CTC loss，也不是本次续训的停止阈值。
+**Historical runs record their true stopping reasons: Nesterov hit a legacy time limit and Heavy Ball was manually stopped—neither is retroactively labeled plateau convergence.** The `0.046973` value in the original task table is a WER reference (4.6973%), not a CTC loss or the stopping threshold for these continuations.
 
-日志每2,400秒累计纯训练时间记录一次完整测试／验证评估，包括WER、CTC loss、错误词数、参考词数和步数；训练前10步及之后每100步记录batch loss和学习率。没有真实评估的时刻不补造点，训练batch loss不替代完整集CTC loss。
+Full test/validation evaluations are logged every 2,400 seconds of cumulative pure training time (WER, CTC loss, error words, reference words, step count). Batch loss and learning rate are logged for the first 10 steps and every 100 steps thereafter. Missing evaluation points are not interpolated, and training batch loss never substitutes for full-split CTC loss.
 
-## 5. 测试环境
+## 5. Test Environment
 
-| 项目 | 实测环境 |
+| Item | Measured Environment |
 | --- | --- |
-| 加速器 | Ascend A3，设备标识Ascend910_9392 |
-| 并行规模 | 2节点，每节点8个逻辑NPU，共16个训练进程 |
-| 物理拓扑 | 每节点4张双芯片板卡，不等于16张独立物理板卡 |
-| CPU架构 | aarch64 |
+| Accelerator | Ascend A3 (`Ascend910_9392`) |
+| Parallel Scale | 2 nodes × 8 logical NPUs/node = 16 training processes |
+| Physical Topology | 4 dual-die cards per node (not 16 discrete physical cards) |
+| CPU Architecture | aarch64 |
 | Python | 3.12.13 |
-| PyTorch／torch_npu | 2.10.0+cpu／2.10.0.post2 |
-| CANN／驱动 | 9.0.1／25.2.3 |
-| 计算精度／分布式后端 | FP32／HCCL |
-| 全局batch size | 256 |
+| PyTorch / `torch_npu` | `2.10.0+cpu` / `2.10.0.post2` |
+| CANN / Driver | 9.0.1 / 25.2.3 |
+| Precision / Backend | FP32 / HCCL |
+| Global Batch Size | 256 |
 
-基础容器为 `quay.io/ascend/vllm-ascend:v0.23.0rc1-a3-openeuler`；只用它提供运行环境，语音训练不调用vLLM。实际镜像身份、来源说明和此前安装／双节点启动示例保留在 [原说明存档](README_history_20260923.md#5-测试环境)。
+Base container: `quay.io/ascend/vllm-ascend:v0.23.0rc1-a3-openeuler` (used strictly for the runtime environment; speech training does not invoke vLLM). Full image identity, provenance, and legacy install / dual-node launch commands remain in the [archived README](README_history_20260923.md#5-测试环境).
 
-训练入口为 [scripts/train_one.py](scripts/train_one.py)，数据准备和分布式检查脚本也保留。复现需自行准备真实语音数据，并使用与NPU兼容的软件栈；上述启动示例使用的是公开默认配置，不是自动重放主图的全部历史续训操作。账号、密码、内部节点地址和SSH材料不公开。
+Training entry point: [scripts/train_one.py](scripts/train_one.py), alongside data preparation and distributed check scripts. Reproducing requires preparing the real audio dataset and a compatible NPU software stack. Credentials, internal host addresses, and SSH materials are excluded.
 
-## 6. 测试结果
+## 6. Test Results
 
-以下为第3节指定分支的真实seed 42结果。**这是最新四算法对比图，AdamW已替换为非零学习率保持续训，另外三个算法不变。**
+Real seed 42 results for the branches specified in Section 3. **This is the latest four-algorithm comparison figure, with AdamW replaced by the non-zero LR hold continuation branch while the other three remain unchanged.**
 
-![最新四算法seed42对比图](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.png)
+![Latest four-algorithm seed 42 comparison](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.png)
 
-[直接打开PNG原图](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.png) · [SVG](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.svg) · [绘图数据和分支说明](results/20260922/comparisons/seed42_updated_adamw/README.md)
+[Open PNG](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.png) · [SVG](results/20260922/comparisons/seed42_updated_adamw/seed42_comparison.svg) · [Plot Data & Branch Notes](results/20260922/comparisons/seed42_updated_adamw/README.md)
 
-横轴为含对应父段的累计纯训练小时，不含停机等待；纵轴WER为百分数，越低越好；竖虚线表示续训边界。AdamW只继承父运行至第498703步的数据，再接本次续训，不混入恢复点之后的另一条历史分支。
+The x-axis shows cumulative pure training hours (including parent segments, excluding downtime). The y-axis shows WER in percent (lower is better). Vertical dashed lines mark resumption boundaries. AdamW inherits its parent run only up to step 498,703 before appending this continuation, without mixing in the other branch after that point.
 
-**最后一次完整评估**
+**Final Full Evaluation**
 
-| 算法 | 累计纯训练秒 | Test WER | 验证WER | 测试CTC loss | 验证CTC loss | 实际停止原因 |
+| Algorithm | Cumulative Pure Training (s) | Test WER | Val WER | Test CTC Loss | Val CTC Loss | Actual Stop Reason |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| NadamW | 115200.019 | 4.5361% | 8.0199% | 0.150840 | 0.303289 | 验证平台期 |
-| AdamW | 115200.136 | 4.7348% | 8.3117% | 0.148761 | 0.286733 | 验证平台期 |
-| Nesterov | 101780.073 | 7.9297% | 13.0162% | 0.233682 | 0.416964 | 旧时间上限 |
-| Heavy Ball | 86400.168 | 8.5168% | 13.7689% | 0.250116 | 0.436497 | 用户停止；列最后完整评估 |
+| NadamW | 115200.019 | 4.5361% | 8.0199% | 0.150840 | 0.303289 | Validation plateau |
+| AdamW | 115200.136 | 4.7348% | 8.3117% | 0.148761 | 0.286733 | Validation plateau |
+| Nesterov | 101780.073 | 7.9297% | 13.0162% | 0.233682 | 0.416964 | Legacy time limit |
+| Heavy Ball | 86400.168 | 8.5168% | 13.7689% | 0.250116 | 0.436497 | Stopped by user (last full eval shown) |
 
-**按最低验证WER选择的检查点**
+**Checkpoint Selected by Lowest Validation WER**
 
-| 算法 | 检查点步数 | 最低验证WER | 同次Test WER |
+| Algorithm | Step | Lowest Val WER | Test WER at Same Eval |
 | --- | ---: | ---: | ---: |
 | NadamW | 514605 | 7.7981% | 4.4593% |
 | AdamW | 547775 | 8.2956% | 4.7167% |
 | Nesterov | 507433 | 12.9850% | 7.9072% |
 | Heavy Ball | 441634 | 13.7689% | 8.5168% |
 
-最佳模型按验证WER选择，不按最低Test WER挑选。AdamW本次新增约4小时40分钟纯训练，Test WER从恢复点4.7167%变为最终4.7348%，整体变化很小，没有明显提升。[AdamW局部放大图](results/20260922/adamw_hold498703/continuation_zoom.png)保留所有真实评估点。
+Best checkpoints are selected by validation WER, never by lowest Test WER. The AdamW continuation added ~4 h 40 m of pure training, shifting Test WER from 4.7167% at resumption to 4.7348% at termination—minimal change overall. The [AdamW continuation zoom plot](results/20260922/adamw_hold498703/continuation_zoom.png) shows every real evaluation point.
 
-全部已发生的调度试验、续训分支、中断与失败见 [结果索引](results/20260922/README.md)和 [数值汇总](results/20260922/results.json)。每个分支附实际配置、训练／评估CSV、公开数值日志及曲线；原始私有日志本地保留。旧图、旧结果及先前AlgoPerf对照保留在 [历史说明](README_history_20260923.md)，不与本页当前主图混用。
+All schedule trials, continuation branches, interruptions, and failures are indexed in [results/20260922/README.md](results/20260922/README.md) and [results.json](results/20260922/results.json). Each branch includes its actual config, training/evaluation CSVs, public numeric logs, and plots; raw private logs stay local. Older plots, results, and prior AlgoPerf comparisons remain in the [archived README](README_history_20260923.md).
 
-这些是单种子描述性结果，不是五种子中位数成绩；不同配置与历史资源占用条件下的曲线不能证明优化器的普遍优劣，也不能直接等同于原Conformer论文的WER结果。
+These are descriptive single-seed results rather than five-seed medians. Because configurations and cluster contention varied historically, these curves do not establish universal optimizer rankings and are not directly equivalent to the original Conformer paper's WER figures.

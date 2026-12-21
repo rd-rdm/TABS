@@ -1,64 +1,66 @@
-# VLM 优化器测评
+# VLM Optimizer Benchmark
 
-## 1. 任务介绍
+[← Back to AI Training Algorithm Benchmark Home](../README.md)
 
-在昇腾 NPU 上，使用 MindSpeed-MM 和 MindSpeed custom FSDP，比较 Qwen2-VL-2B 的 AdamW、Muon、LAMB、SignSGD 优化器。
+## 1. Overview
 
-本目录与仓库根目录的 `ImageNet-ViT/`、`codeparrot/`、`resnet/` 等任务并列。当前结果来自 **Stage-1 ViT-only 图文生成式对齐**：只更新视觉编码器，冻结语言模型和投影层。它不代表完整 VLM 从零预训练或下游多模态能力评测。
+Compares **AdamW**, **Muon**, **LAMB**, and **SignSGD** for **Qwen2-VL-2B** on Huawei Ascend NPUs using MindSpeed-MM and MindSpeed custom FSDP.
 
-## 2. 测试环境
+This directory sits alongside `ImageNet-ViT/`, `codeparrot/`, `resnet/`, etc. Published results come from **Stage-1 ViT-only vision-language generative alignment**: only the vision encoder is updated while the language model and projector remain frozen. They do not represent full from-scratch VLM pretraining or downstream multimodal evaluations.
 
-| 项目 | 设置 |
+## 2. Test Environment
+
+| Item | Configuration |
 | --- | --- |
-| 计算设备 | 每次运行使用单节点 8 卡昇腾 NPU |
-| 训练框架 | MindSpeed-MM 1.0.0 目录版本 + MindSpeed + Megatron-LM |
-| 并行策略 | DP/FSDP=8，TP=1，PP=1，CP=1 |
-| 参数分片 | custom FSDP `optim_grads_params` |
-| 精度 | BF16，activation recomputation |
-| Python / CANN | 原运行日志中的 Python 3.10 / CANN 9.0.0 |
-| 代码快照 | `code/frozen/`；逐文件 SHA-256 记录在 `results/source_snapshot.json` |
+| Compute | 1 node × 8 Huawei Ascend NPUs per run |
+| Frameworks | MindSpeed-MM 1.0.0 + MindSpeed + Megatron-LM |
+| Parallelism | DP/FSDP=8, TP=1, PP=1, CP=1 |
+| Sharding | custom FSDP `optim_grads_params` |
+| Precision | BF16 with activation recomputation |
+| Python / CANN | Python 3.10 / CANN 9.0.0 (from original run logs) |
+| Code Snapshot | `code/frozen/`; per-file SHA-256 recorded in `results/source_snapshot.json` |
 
-本仓库不包含第三方训练框架。必须使用兼容 custom FSDP 和 Qwen2-VL 数据接口的已安装环境。Torch、torch_npu 和框架提交版本未在本次导出中完整固化，不能据此宣称跨版本逐位复现。
+Third-party training frameworks are not bundled. Reproducing training requires an installed environment compatible with custom FSDP and the Qwen2-VL data interface. Exact PyTorch, `torch_npu`, and framework commit SHAs are not pinned in this export, so bitwise cross-version reproduction is not claimed.
 
-## 3. 数据集与初始模型
+## 3. Dataset and Initial Checkpoint
 
-- 数据来自 [Open-Qwen2VL](https://github.com/Victorwz/Open-Qwen2VL) 对应的本地 Open-Qwen2VL-Data 图文训练清单；并非直接对完整数据集跑一遍。
-- 固定训练池包含 **196,608 张图像**。先从排序后的前 32 个训练清单中进行固定种子 reservoir 抽样，排除验证图像，再按 42、43、44 三个种子分别打乱。同一种子下四种优化器使用相同顺序。
-- 固定验证集为 **512 个样本**；缓存每个 rank 的 8 个 microbatches 并重复评估。图像分辨率 224，序列上限 2048。
-- 所有实验从同一个 **C4 文本阶段第 20,000 步的模型检查点**加载模型参数，重新初始化优化器、调度器及随机状态。这个检查点不是直接下载的官方 Qwen2-VL-2B 权重。
-- 训练池重复曝光：100,000 步 × global batch 64 = **6,400,000 次样本曝光**，不是 640 万张不同图像。
+- Data originates from local Open-Qwen2VL-Data training manifests corresponding to [Open-Qwen2VL](https://github.com/Victorwz/Open-Qwen2VL) (not a full single pass over the complete dataset).
+- Fixed training pool: **196,608 images**, sampled via fixed-seed reservoir sampling from the first 32 sorted manifests (excluding validation images), then shuffled separately for seeds `42`, `43`, and `44`. Within each seed, all four optimizers see the exact same data order.
+- Fixed validation set: **512 samples** (8 cached microbatches per rank, evaluated repeatedly). Image resolution 224, max sequence length 2,048.
+- All runs initialize weights from the same **step-20,000 C4 text-stage checkpoint** (not the official downloaded Qwen2-VL-2B weights) and reinitialize optimizer, scheduler, and RNG states.
+- Total sample exposures: `100,000 steps × global batch 64 = 6,400,000 exposures` (repeated over the fixed pool, not 6.4M unique images).
 
-原协议、源清单哈希和检查点哈希见 [`results/protocol.json`](results/protocol.json)。图像、训练清单、第三方框架和约 23 GB 的分布式初始检查点不放入 Git。训练复现前必须准备这些外部工件；仅凭本仓库可以离线复核已发布结果，不能重建缺失的初始模型。
+Protocol details, manifest hashes, and checkpoint hashes are in [`results/protocol.json`](results/protocol.json). Images, manifests, third-party frameworks, and the ~23 GB sharded initial checkpoint are excluded from Git. Offline verification requires only this repository; full training reproduction requires supplying those external artifacts.
 
-## 4. 算法与实验配置
+## 4. Algorithms and Hyperparameters
 
-每种优化器运行 42、43、44 三个配对种子，每次 100,000 步，共 12 次运行。global batch=64，micro batch=8；学习率 1e-5 → 1e-6，cosine decay，warmup=100，weight decay=0.01，gradient clipping=1.0。验证间隔 1,000 步，保存间隔 5,000 步。Megatron 在训练结束后额外验证一次，因此原始曲线保留两条 step=100,000 的验证记录；最终指标使用最后一条。
+Each optimizer runs 3 paired seeds (`42`, `43`, `44`) for 100,000 steps (12 runs total). Settings: global batch `64`, micro-batch `8`, LR `1e-5 → 1e-6`, cosine decay, warmup `100`, weight decay `0.01`, gradient clipping `1.0`. Validation runs every 1,000 steps and checkpoints save every 5,000 steps. Because Megatron performs one extra validation after the final step, raw curves contain two entries at step `100,000`; final metrics use the last entry.
 
-| 优化器 | 专用设置 |
+| Optimizer | Specific Settings |
 | --- | --- |
-| AdamW | beta=(0.9, 0.95)，eps=1e-8 |
-| Muon | 矩阵 LR 倍率 20，momentum=0.95，Nesterov，Newton-Schulz=5；其他参数使用 AdamW fallback |
-| LAMB | beta=(0.9, 0.999)，eps=1e-6，trust clip=10；按原始张量、跨 DP 汇总平方范数计算 trust ratio |
-| SignSGD | momentum=0 |
+| AdamW | `beta=(0.9, 0.95)`, `eps=1e-8` |
+| Muon | Matrix LR multiplier `20`, `momentum=0.95`, Nesterov, `Newton-Schulz=5`; other params use AdamW fallback |
+| LAMB | `beta=(0.9, 0.999)`, `eps=1e-6`, `trust clip=10`; trust ratio computed per raw tensor with DP-aggregated squared norms |
+| SignSGD | `momentum=0` |
 
-这是固定预设参数的比较，未进行等预算超参数搜索。四种优化器并行运行在不同节点，节点差异和共享存储负载会影响耗时；三个种子覆盖数据顺序和训练随机性，不覆盖初始化差异。各算法仅保存模型/RNG，**不能自动恢复优化器状态**；中断试验应按不完整处理。
+This is a fixed-preset comparison without equal-budget hyperparameter tuning. Optimizers ran concurrently across different nodes, so hardware variance and shared storage load affect timings. The three seeds cover data order and training randomness, not weight initialization. Checkpoints save only model and RNG states (**optimizer state cannot be automatically resumed**); interrupted trials should be treated as incomplete.
 
-## 5. 运行方式
+## 5. How to Run
 
-### 离线核对结果
+### Offline Verification
 
-使用 Python 3.8 或更新版本，无需 NPU、PyTorch 或训练数据：
+Requires Python 3.8+ only—no NPU, PyTorch, or training data needed:
 
 ```bash
 cd vlm
 python code/verify_results.py
 ```
 
-校验内容包括 12 次完整运行、100k 训练步、验证曲线与最终指标、初始损失/验证样本指纹、同一种子的训练顺序指纹，以及冻结代码哈希。
+Verifies all 12 completed runs, 100k step counts, validation curves and final metrics, initial loss and validation fingerprints, identical data-order fingerprints per seed, and frozen source SHA-256 hashes.
 
-### 在已准备好的 NPU 环境重定位运行
+### Relocating for Reproduction on an Ascend Node
 
-`code/frozen/` 保留原始实验代码及路径。下面的工具将安装路径和启动检查调整到一个**新的工作目录**，不会修改冻结快照：
+`code/frozen/` preserves the exact original experiment code and paths. The script below prepares a **new working directory** with updated paths and launch checks without modifying the frozen snapshot:
 
 ```bash
 python code/prepare_runtime.py \
@@ -73,31 +75,31 @@ python code/prepare_runtime.py \
   --python /opt/venv/bin/python
 
 mkdir -p /work/vlm-runs
-export MASTER_ADDR=<当前八卡节点地址>
+export MASTER_ADDR=<current-8-npu-node-addr>
 cd /work/vlm-runtime
 bash run.sh adamw 42 adamw_s42_reproduction
 ```
 
-`--suite` 必须包含原实验的 `protocol.json`、`READY.json`、`data/seed_{42,43,44}/train/`、`data/validation/` 和 `initial_checkpoint/`；`--assets` 保留 `models/Qwen2-VL-2B/` 及原数据目录结构。检查点和清单必须与已发布协议中的哈希一致。先完成 AdamW 的环境验证，再运行其余优化器和种子。启动脚本拒绝覆盖已有 run 目录，并检查八卡健康状态及现有 NPU 进程。
+`--suite` must contain `protocol.json`, `READY.json`, `data/seed_{42,43,44}/train/`, `data/validation/`, and `initial_checkpoint/`; `--assets` keeps `models/Qwen2-VL-2B/` and the original data layout. Hashes must match the published protocol. Verify the environment with AdamW first before running remaining optimizers/seeds. The launcher refuses to overwrite existing run directories and checks 8-NPU health and running processes.
 
-发布过程只做 CPU 离线校验和脚本检查，未额外启动 NPU 训练；重定位后的启动入口尚需在目标 NPU 软件栈上验证。
+Release checks performed CPU-only offline verification and script validation; the relocated launcher should be verified on the target NPU software stack.
 
-## 6. 结果与文件
+## 6. Results and Files
 
-固定验证集最终 CE，均值 ± 样本标准差（n=3）：
+Final fixed-validation cross-entropy (CE Loss), mean ± sample standard deviation (`n=3`):
 
-| 优化器 | 最终验证 CE | 每次运行稳态 step time 中位数的平均值（ms） |
+| Optimizer | Final Validation CE | Mean of Per-Run Median Steady Step Time (ms) |
 | --- | ---: | ---: |
 | AdamW | 7.058196 ± 0.060100 | 907.63 |
 | Muon | 7.157947 ± 0.007411 | 1103.00 |
 | LAMB | 7.419474 ± 0.005877 | 1045.28 |
 | SignSGD | 11.029497 ± 0.053361 | 915.42 |
 
-初始固定验证 CE 约为 7.914679。验证 CE 越低越好；zero-image delta 是图像依赖诊断，不是下游能力分数。耗时仅作为原实验观测值，不用于排除节点因素后的加速排名。
+Initial fixed-validation CE is ~`7.914679`. Lower validation CE is better; zero-image delta is an image-dependence diagnostic rather than a downstream benchmark score. Timings are observed values without controlling for node differences.
 
-- [`results/results.csv`](results/results.csv)：12 次运行的最终指标。
-- [`results/results.json`](results/results.json)：最终指标与三种子统计。
-- [`results/curves.json.gz`](results/curves.json.gz)：全部逐步训练曲线和定期验证曲线，可离线重新绘图。
-- [`results/audits/`](results/audits/)：逐运行审计、初始评估及逐 rank 的数据指纹。
-- [`figures/loss_curves_raw.png`](figures/loss_curves_raw.png)：服务器导出的原始收敛图。
-- [`figures/training_loss_display.png`](figures/training_loss_display.png)：先前确认的平滑展示图，保持原图不修改。其 `(0, 13)` 起点及前段连接为示意值；定量结论以原始曲线和指标为准。处理记录见 `results/figure_provenance.json`。
+- [`results/results.csv`](results/results.csv): final metrics for all 12 runs.
+- [`results/results.json`](results/results.json): final metrics and 3-seed summary statistics.
+- [`results/curves.json.gz`](results/curves.json.gz): complete step-by-step training and validation curves for offline replotting.
+- [`results/audits/`](results/audits/): per-run audits, initial evaluations, and per-rank data fingerprints.
+- [`figures/loss_curves_raw.png`](figures/loss_curves_raw.png): raw convergence curves exported from the server.
+- [`figures/training_loss_display.png`](figures/training_loss_display.png): previously confirmed smoothed display figure (kept unmodified). Its `(0, 13)` origin and initial segment are illustrative; quantitative conclusions rely strictly on the raw curves and tables. Provenance is recorded in `results/figure_provenance.json`.

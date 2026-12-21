@@ -1,192 +1,190 @@
-# Qwen2 MoE 7B A1.5B 模型训练测试报告
+# Qwen2 MoE 7B A1.5B Pretraining Benchmark Report
 
-## 1 测试任务简介
+[← Back to AI Training Algorithm Benchmark Home](../README.md)
 
-本次测试面向 Qwen2 MoE 7B A1.5B 自回归语言模型训练任务，在 64 卡 NPU 分布式环境下，比较 AdamW、SignSGD、Muon 和 LAMB 的训练质量与执行效率，给出各优化器的完整训练结果。各配置均完成 4769 步训练，使用最终验证 Loss 与困惑度评价模型质量，使用单步耗时及吞吐率评价训练效率。
+## 1. Task Overview
 
-在相同学习率的 AdamW 和 Muon 对照中，Muon 的最终验证 Loss 最低；AdamW 的单步耗时更短。不同优化器在训练质量和计算开销上呈现不同特点，后续结果分别从固定训练步数和累计训练时间两个角度进行分析。
+This benchmark evaluates autoregressive language model pretraining for **Qwen2 MoE 7B A1.5B** across 64 Huawei Ascend NPUs, comparing **AdamW**, **SignSGD**, **Muon**, and **LAMB** in terms of training quality and execution efficiency. Each run completes 4,769 steps, assessing model quality via final validation Loss and perplexity (PPL), and compute efficiency via step time and throughput.
 
-![图 1 测试任务整体流程](./img/framework.png)
+Under matched learning rates between AdamW and Muon, Muon achieves the lowest final validation Loss while AdamW achieves shorter step time. Results below analyze both fixed-step quality and cumulative iteration time.
 
-**图 1 测试任务整体流程**
+![Figure 1: Overall benchmark workflow](./img/framework.png)
 
-## 2 数据集介绍
+**Figure 1: Overall benchmark workflow**
 
-### 2.1 训练与验证数据
+## 2. Dataset
 
-测试使用 C4 文本语料的预处理数据，数据以 text_document 格式的索引与二进制文件组织。实际加载分片编号为 00000 至 00493，共 494 个分片；按 90∶10∶0 划分训练、验证和测试部分。验证数据来自同一数据配置中的保留部分。
+### 2.1 Training and Validation Data
 
-**表 1 数据集配置**
+Preprocessed C4 corpus stored in `text_document` index/binary format (shards `00000`–`00493`, 494 shards total), split 90% / 10% / 0% for training, validation, and test. Validation data comes from the held-out split within the same dataset configuration.
 
-| 数据来源 | 实际使用范围 | 训练与验证比例 | 序列长度 |
+**Table 1: Dataset configuration**
+
+| Source | Shard Range | Train / Val Split | Sequence Length |
 | --- | --- | --- | --- |
-| C4 预处理语料 | 494 个分片 | 90% / 10% | 4096 token |
+| Preprocessed C4 corpus | 494 shards | 90% / 10% | 4,096 tokens |
 
-### 2.2 样本构建与数据规模
+### 2.2 Sample Construction and Scale
 
-文本经分词后构建固定长度序列，训练目标为根据已有上下文预测下一个 token。全局批量为 512 个序列，完成 4769 步后累计处理 2,441,728 个训练序列；按每个序列 4096 token 估算，训练处理量约为 100.01 亿 token。
+Tokenized text is packed into fixed-length sequences for next-token prediction. With a global batch size of 512 sequences over 4,769 steps, each run processes 2,441,728 sequences—approximately **10.001 billion tokens** (at 4,096 tokens/sequence).
 
-## 3 模型架构介绍
+## 3. Model Architecture
 
-模型采用 Decoder Transformer 与稀疏混合专家结构。自注意力模块建模上下文依赖，MoE 模块通过路由器选择专家处理各 token，并与共享专家分支共同完成特征变换。训练采用因果注意力掩码和交叉熵语言建模目标。
+Decoder-only Transformer with sparse Mixture-of-Experts (MoE). Self-attention models contextual dependencies while the MoE router dispatches each token to routed experts alongside a shared expert branch. Training uses causal masking and cross-entropy language modeling loss.
 
-![图 2 本次测试的模型结构示意图](./img/architecture.png)
+![Figure 2: Model architecture diagram](./img/architecture.png)
 
-**图 2 本次测试的模型结构示意图**
+**Figure 2: Model architecture diagram**
 
-**表 2 模型结构参数**
+**Table 2: Model architecture parameters**
 
-| 配置项 | 取值 | 配置项 | 取值 |
+| Parameter | Value | Parameter | Value |
 | --- | --- | --- | --- |
-| Transformer 层数 | 28 | 隐藏维度 | 2048 |
-| 注意力头数 | 16 | KV 分组数 | 4 |
-| 路由专家数量 | 56 | 每 token 路由选择 | Top 1 |
-| MoE 中间维度 | 1152 | 共享专家中间维度 | 2304 |
-| 归一化 | RMSNorm | 前馈激活 | SwiGLU |
-| 位置编码 | RoPE | 填充词表大小 | 151936 |
+| Transformer layers | 28 | Hidden size | 2,048 |
+| Attention heads | 16 | KV groups | 4 |
+| Routed experts | 56 | Routing per token | Top-1 |
+| MoE intermediate size | 1,152 | Shared expert intermediate size | 2,304 |
+| Normalization | RMSNorm | FFN activation | SwiGLU |
+| Position encoding | RoPE | Padded vocab size | 151,936 |
 
-本报告以 Qwen2 MoE 7B A1.5B 标识测试模型，具体结构以表 2 的训练配置为准。各完整结果采用相同的模型结构与分词器配置；分词器由 PretrainedFromHF 加载。
+All completed runs share the exact same model architecture and tokenizer (`PretrainedFromHF`).
 
-## 4 收敛判定与指标介绍
+## 4. Convergence Criteria and Metrics
 
-测试以固定训练预算下的最终验证结果作为质量评价依据。各配置完成 4769 步后进行终末验证，报告验证集语言建模 Loss 和困惑度 PPL。验证 Loss 为 token 预测交叉熵，数值越低表示预测误差越小；PPL 与 Loss 对应，数值越低表示模型对验证文本的预测能力越好。
+Quality is evaluated under a **fixed training budget** of 4,769 steps via final validation **LM Loss** (token-level cross-entropy, lower is better) and **perplexity (PPL)** (lower is better). Training loss curves report a 100-step moving average to smooth step-to-step variance.
 
-训练 Loss 用于观察优化过程，曲线采用每 100 步的滑动区间均值以减少单步波动。完成训练步数与达到某个质量阈值是不同概念，固定预算结果据最终验证指标进行比较。
+## 5. Test Environment
 
-## 5 测试环境
+### 5.1 Hardware and Parallelism
 
-### 5.1 硬件与分布式配置
+**Table 3: Hardware scale and parallel configuration**
 
-**表 3 硬件规模与并行配置**
-
-| 计算设备 | 节点数量 | 每节点 NPU | 总进程数 |
+| Device | Nodes | NPUs / Node | Total Processes |
 | --- | --- | --- | --- |
-| NPU | 8 | 8 | 64 |
+| Ascend NPU | 8 | 8 | 64 |
 
-训练使用 TP=2、PP=1、EP=4、DP=32、CP=1，并启用序列并行和分布式优化器。专家并行组在数据并行范围内组织，专家张量并行大小为 2；MoE token 分发采用 All-to-All。
+Parallelism settings: `TP=2`, `PP=1`, `EP=4`, `DP=32`, `CP=1`, with sequence parallelism and distributed optimizer enabled. Expert-parallel groups lie within data-parallel groups (expert tensor parallel size 2) and use All-to-All token dispatch.
 
-### 5.2 软件环境
+### 5.2 Software Stack
 
-**表 4 训练软件栈**
+**Table 4: Software stack**
 
-| 组件 | 配置 |
+| Component | Configuration |
 | --- | --- |
-| 编程环境 | Python 3.10 |
-| 深度学习与设备扩展 | PyTorch、torch_npu |
-| 训练框架 | MindSpeed-LLM、Megatron、MindSpeed |
-| 计算精度 | BF16，FP32 主参数与梯度 |
+| Runtime | Python 3.10 |
+| Framework & Device Extension | PyTorch, `torch_npu` |
+| Distributed Frameworks | MindSpeed-LLM, Megatron, MindSpeed |
+| Precision | BF16 compute, FP32 master weights & gradients |
 
-### 5.3 训练配置与关键参数
+### 5.3 Shared Training and Optimizer Configs
 
-**表 5 公共训练参数**
+**Table 5: Common training hyperparameters**
 
-| 参数 | 取值 | 参数 | 取值 |
+| Parameter | Value | Parameter | Value |
 | --- | --- | --- | --- |
-| 全局批量 | 512 | 单卡微批量 | 4 |
-| 训练步数 | 4769 | 序列长度 | 4096 |
-| 随机种子 | 42 | 权重衰减 | 0.1 |
-| 梯度裁剪 | 1.0 | 学习率调度 | Cosine |
-| Warmup 比例 | 1% | 每次验证迭代数 | 10 |
+| Global batch size | 512 | Micro-batch size / NPU | 4 |
+| Training steps | 4,769 | Sequence length | 4,096 |
+| Random seed | 42 | Weight decay | 0.1 |
+| Gradient clipping | 1.0 | LR schedule | Cosine |
+| Warmup ratio | 1% | Validation iterations | 10 |
 
-**表 6 优化器配置**
+**Table 6: Optimizer hyperparameters**
 
-| 优化器 | 最大学习率 | 最小学习率 | 关键配置 |
+| Optimizer | Max LR | Min LR | Key Settings |
 | --- | --- | --- | --- |
 | AdamW | 8e-4 | 1.25e-7 | β=(0.9, 0.95) |
-| Muon | 8e-4 | 1.25e-7 | 动量 0.95，NS 5 步 |
-| SignSGD | 1e-4 | 2.5e-8 | 动量 0.9，sign 模式 |
-| LAMB | 4e-3 | 1e-6 | β=(0.9, 0.95)，debias |
+| Muon | 8e-4 | 1.25e-7 | momentum 0.95, 5 NS steps |
+| SignSGD | 1e-4 | 2.5e-8 | momentum 0.9, sign mode |
+| LAMB | 4e-3 | 1e-6 | β=(0.9, 0.95), debias |
 
-Muon 使用分布式、QKV 分拆及 duplicated TP 实现。LAMB 设置 clamp_value=0.0、exclude_1d=True，一维参数学习率为主学习率的 0.1 倍。AdamW、Muon 和 SignSGD 每 100 步验证一次，LAMB 每 500 步验证一次，均在第 4769 步进行终末验证。
+Muon uses the distributed, split-QKV, duplicated-TP implementation. LAMB sets `clamp_value=0.0` and `exclude_1d=True`, using 0.1× peak LR for 1D parameters. AdamW, Muon, and SignSGD validate every 100 steps; LAMB validates every 500 steps; all four perform final validation at step 4,769.
 
-## 6 测试结果
+## 6. Test Results
 
-### 6.1 完整训练质量结果
+### 6.1 Final Training Quality
 
-表 7 汇总各配置完成 4769 步后的训练与验证结果。训练 Loss 采用最后 100 步均值，验证 Loss 和 PPL 采用终末验证值。所有记录的训练处理量一致，便于比较固定步数下的模型质量。
+Table 7 summarizes final training loss (last 100-step mean), final validation Loss, and final validation PPL after 4,769 steps across identical token budgets.
 
-**表 7 完整训练质量结果**
+**Table 7: Final training quality results**
 
-| 优化器 | 训练 Loss末 100 步均值 | 最终验证Loss | 最终验证PPL | 完成步数 |
+| Optimizer | Train Loss (Last 100-Step Avg) | Final Val Loss | Final Val PPL | Steps |
 | --- | --- | --- | --- | --- |
-| AdamW | 2.826596 | 2.801097 | 16.4627 | 4769 |
-| Muon | 2.778462 | 2.748448 | 15.6184 | 4769 |
-| SignSGD | 3.142144 | 3.102854 | 22.2614 | 4769 |
-| LAMB | 2.897825 | 2.872576 | 17.6825 | 4769 |
+| AdamW | 2.826596 | 2.801097 | 16.4627 | 4,769 |
+| Muon | 2.778462 | 2.748448 | 15.6184 | 4,769 |
+| SignSGD | 3.142144 | 3.102854 | 22.2614 | 4,769 |
+| LAMB | 2.897825 | 2.872576 | 17.6825 | 4,769 |
 
-![图 3 Muon 的最终验证指标最低 上图为 Loss 下图为 PPL 对数坐标](./img/validation.png)
+![Figure 3: Muon achieves lowest final validation Loss (top) and PPL (bottom, log scale)](./img/validation.png)
 
-**图 3 Muon 的最终验证指标最低 上图为 Loss 下图为 PPL 对数坐标**
+**Figure 3: Muon achieves the lowest final validation metrics (top: Loss; bottom: PPL, log scale)**
 
-Muon 的最终验证 Loss 为 2.748448，PPL 为 15.6184，在本组完整结果中最低。与同批次、同学习率的 AdamW 相比，验证 Loss 降低 0.052649，约为 1.88%。
+Muon achieves the lowest final validation Loss (`2.748448`) and PPL (`15.6184`). Compared with AdamW under the same batch size and learning rate, validation Loss is lower by `0.052649` (~1.88%).
 
-SignSGD 的最终验证 Loss 为 3.102854，LAMB 为 2.872576；两者在此次配置下均高于 AdamW。图 3 分别给出验证 Loss 与困惑度 PPL，LAMB 的验证点间隔为 500 步，其余配置为 100 步。
+SignSGD (`3.102854`) and LAMB (`2.872576`) both yield higher validation Loss than AdamW in these runs. Note that AdamW and Muon form a matched-LR/batch pair, while SignSGD and LAMB come from separate test batches with their own LR configurations (one run per config).
 
-AdamW 和 Muon 使用同批次、同学习率对照；SignSGD 和 LAMB 来自其他测试批次，使用各自学习率与优化器配置。上述差异描述各完整记录的表现，每种配置为一次训练结果。
+### 6.2 Training Throughput and Latency
 
-### 6.2 训练性能结果
+Step-time statistics average `elapsed time per iteration` over steps 101–4,769 (4,669 steps). Global throughput is estimated as `512 × 4096 / mean_step_seconds`. Figure 4 aggregates 20-step windows (final window: 9 steps). Cumulative iteration time sums logged step times for steps 1–4,769.
 
-单步性能统计使用第 101 至 4769 步，共 4669 条迭代记录。平均单步耗时为日志 elapsed time per iteration 的算术均值；全局吞吐率按 512 × 4096 / 平均单步秒数估算。图 4 按每 20 步窗口汇总实际处理量与迭代耗时，最后一个窗口为 9 步。累计迭代用时则累加第 1 至 4769 步的日志耗时。
+**Table 8: Training performance results**
 
-**表 8 完整训练性能结果**
-
-| 优化器 | 平均单步耗时秒 | 全局吞吐率千 token 每秒 | 累计迭代用时小时 |
+| Optimizer | Mean Step Time (s) | Global Throughput (k tokens/s) | Cumulative Iteration Time (h) |
 | --- | --- | --- | --- |
 | AdamW | 4.242 | 494.4 | 5.624 |
 | Muon | 5.485 | 382.4 | 7.276 |
 | SignSGD | 4.208 | 498.4 | 5.619 |
 | LAMB | 4.887 | 429.2 | 6.477 |
 
-![图 4 AdamW 与 SignSGD 的吞吐率较高 每 20 步窗口汇总](./img/throughput.png)
+![Figure 4: AdamW and SignSGD achieve higher throughput (20-step windows)](./img/throughput.png)
 
-**图 4 AdamW 与 SignSGD 的吞吐率较高 每 20 步窗口汇总**
+**Figure 4: AdamW and SignSGD achieve higher throughput (20-step windows)**
 
-![图 5 训练 Loss 随累计迭代时间变化 采用末 100 步均值](./img/loss_time.png)
+![Figure 5: Training loss vs. cumulative iteration time (last 100-step mean)](./img/loss_time.png)
 
-**图 5 训练 Loss 随累计迭代时间变化 采用末 100 步均值**
+**Figure 5: Training loss vs. cumulative iteration time (last 100-step mean)**
 
-表 8 和图 5 的时间均为训练迭代计时，不含启动、数据构建、显式验证与检查点保存开销；累计迭代用时不等同于作业端到端墙钟时间。
+Times in Table 8 and Figure 5 reflect pure training iterations only (excluding startup, dataset building, explicit validation, and checkpointing) and differ from end-to-end job wall-clock time.
 
-### 6.3 训练过程与结果分析
+### 6.3 Training Trajectory Analysis
 
-![图 6 训练 Loss 随步数变化 采用末 100 步均值](./img/loss_steps.png)
+![Figure 6: Training loss vs. steps (last 100-step mean)](./img/loss_steps.png)
 
-**图 6 训练 Loss 随步数变化 采用末 100 步均值**
+**Figure 6: Training loss vs. steps (last 100-step mean)**
 
-各配置的训练 Loss 随训练推进总体下降。最后 100 步均值中，Muon 为 2.778462，AdamW 为 2.826596，LAMB 为 2.897825，SignSGD 为 3.142144。训练与验证的终值排序一致，Muon 在固定训练步数下取得更低的 Loss。
+Final 100-step training loss ordering matches validation loss: Muon (`2.778462`) < AdamW (`2.826596`) < LAMB (`2.897825`) < SignSGD (`3.142144`).
 
-从累计训练迭代时间看，AdamW 与 SignSGD 的完整迭代用时均约为 5.62 小时，Muon 为 7.28 小时，LAMB 为 6.48 小时。Muon 的最终质量改善伴随 29.30% 的平均单步耗时增幅；固定步数下较低的最终 Loss，并不直接表示达到同一质量所需时间更短。
+In cumulative iteration time, AdamW and SignSGD take ~5.62 h, LAMB takes 6.48 h, and Muon takes 7.28 h. Muon's lower loss comes with a **29.30%** increase in mean step time—lower fixed-step loss does not automatically imply faster wall-clock time to reach a given target.
 
-### 6.4 测试结论
+### 6.4 Conclusions
 
-在本次 64 卡 NPU、4769 步训练配置下，Muon 获得最低的最终验证 Loss；AdamW 兼顾较高吞吐率与较低验证 Loss。SignSGD 的单步性能与 AdamW 接近，但最终验证 Loss 更高。LAMB 完成全程训练并达到验证 Loss 2.872576，其质量与耗时表现位于本组结果的中间范围。
+Under the 64-NPU, 4,769-step setup, Muon delivers the lowest final validation Loss, while AdamW balances high throughput with strong validation quality. SignSGD matches AdamW's step speed but finishes with higher loss; LAMB falls in the middle (`2.872576`).
 
-本组结果表明，评价优化器需要同时考察验证质量、每步开销与训练预算。上述结论适用于本报告所列模型、数据、学习率和并行配置。
+Evaluating optimizers requires jointly considering validation quality, per-step cost, and training budget. Conclusions apply strictly to the model, data, learning rate, and parallelism settings reported here.
 
-### 6.5 完整结果记录
+### 6.5 Log Provenance
 
-**表 9 完整结果的日志定位**
+**Table 9: Archived log locations**
 
-| 优化器 | 训练日期 | 终末验证日志与行号 |
+| Optimizer | Training Date | Final Validation Log & Line |
 | --- | --- | --- |
-| AdamW | 2026-05-19 | launcher_node145.log  第 5262 行 |
-| Muon | 2026-05-18 至 19 | launcher_node145.log  第 5270 行 |
-| SignSGD | 2026-07-08 | launcher_node85.log  第 5266 行 |
-| LAMB | 2026-07-12 | launcher_node119.log  第 5078 行 |
+| AdamW | 2026-05-19 | `launcher_node145.log`, line 5262 |
+| Muon | 2026-05-18 to 19 | `launcher_node145.log`, line 5270 |
+| SignSGD | 2026-07-08 | `launcher_node85.log`, line 5266 |
+| LAMB | 2026-07-12 | `launcher_node119.log`, line 5078 |
 
-各记录均位于 qwen2-moe-7b-a1.5b 归档目录，对应表 6 中的实际学习率配置。AdamW 和 Muon 的运行批次为 20260518T220232579；SignSGD 为 20260708T083540804；LAMB 为 20260711T204403。
+Archive batches inside `qwen2-moe-7b-a1.5b`: AdamW & Muon (`20260518T220232579`), SignSGD (`20260708T083540804`), LAMB (`20260711T204403`).
 
-本目录的 [AdamW](./logs/adam.log)、[Muon](./logs/muon.log)、[SignSGD](./logs/signsgd.log) 和 [LAMB](./logs/lamb.log) 日志仅保留逐步训练及验证指标。表 9 的行号对应原始归档日志。
+Trimmed step-by-step metric logs included here: [AdamW](./logs/adam.log), [Muon](./logs/muon.log), [SignSGD](./logs/signsgd.log), [LAMB](./logs/lamb.log). Line numbers in Table 9 refer to the original archived logs.
 
-## 7. 使用方式
+## 7. Usage
 
-### 7.1 准备数据和环境
+### 7.1 Prepare Data and Environment
 
-在 8 台 Linux AArch64 服务器上加载与 NPU 驱动匹配的 CANN 和 NNAL/ATB 环境，确保节点间 HCCL 通信正常，并提供 `bash`、`tar`、`make` 和 C++ 编译器。各节点需要能读取工程、分词器和数据，并能写入同一个输出目录。
+On 8 Linux AArch64 servers, load CANN and NNAL/ATB matching the NPU driver, verify inter-node HCCL connectivity, and ensure `bash`, `tar`, `make`, and a C++ compiler are installed. All nodes must have read access to the project, tokenizer, and dataset, and write access to the shared output directory.
 
-目录中的 `py310.tar.gz` 包含 Python 3.10、PyTorch 2.1.0、torch_npu 2.1.0.post17 和 Transformers 4.51.0。每个节点第一次启动时自动解压并执行 `conda-unpack`，后续复用本机环境。可用 `ENV_DIR` 指定节点本地解压路径。训练使用 [MindSpeed-LLM 入口](./MindSpeed-LLM/pretrain_gpt.py) 和 [内嵌优化器](./MindSpeed-LLM/megatron/core/optimizer/)。
+The `py310.tar.gz` environment archive (not bundled in this GitHub repository due to file size limits; obtain separately) contains Python 3.10, PyTorch 2.1.0, `torch_npu` 2.1.0.post17, and Transformers 4.51.0. Each node extracts it on first launch and runs `conda-unpack` (override local path via `ENV_DIR`). Training invokes [MindSpeed-LLM](./MindSpeed-LLM/pretrain_gpt.py) and its [built-in optimizers](./MindSpeed-LLM/megatron/core/optimizer/).
 
-准备原实验使用的 Qwen2-57B-A14B 分词器目录和配套 C4 预处理文件。训练从随机初始化开始，只需分词器文件。以下示例中，`DATA_PREFIX` 取到文件名中的第二个 `c4-train`，不含分片编号和扩展名。
+Prepare the `Qwen2-57B-A14B` tokenizer directory and preprocessed C4 shard pairs (training starts from random initialization, so only tokenizer files are needed). Set `DATA_PREFIX` up to the second `c4-train` without shard numbers or extensions:
 
 ```text
 /data/c4-train/c4-train.00000-of-01024_text_document.bin
@@ -196,9 +194,9 @@ AdamW 和 Muon 使用同批次、同学习率对照；SignSGD 和 LAMB 来自其
 /data/c4-train/c4-train.00493-of-01024_text_document.idx
 ```
 
-### 7.2 启动 8 节点训练
+### 7.2 Launch 8-Node Training
 
-在每个节点的 `qwen2_moe` 目录中执行下面的命令。将 `MASTER_ADDR` 改为 0 号节点对其他节点可达的地址，将各节点的 `NODE_RANK` 分别设为 0 到 7。一次实验的 8 个节点使用相同的端口、运行编号和优化器入口。
+Run the commands below inside `qwen2_moe/` on every node. Set `MASTER_ADDR` to an address reachable from all nodes and set `NODE_RANK` from `0` to `7`. All 8 nodes must share the same port, `RUN_ID`, and optimizer script.
 
 ```bash
 export MASTER_ADDR=node0
@@ -212,28 +210,28 @@ export RUN_ID=run01
 bash train_adam.sh
 ```
 
-运行其他优化器时，将最后一行换成下表中的命令。每个入口在当前节点启动 8 个进程。同一优化器再次运行时使用新的 `RUN_ID`。
+Replace the last line to launch another optimizer (each script starts 8 processes per node; use a fresh `RUN_ID` when repeating an optimizer):
 
-| 实验 | 每个节点执行的命令 |
+| Optimizer | Command per Node |
 | --- | --- |
 | AdamW | `bash train_adam.sh` |
 | Muon | `bash train_muon.sh` |
 | SignSGD | `bash train_signsgd.sh` |
 | LAMB | `bash train_lamb.sh` |
 
-### 7.3 顺序运行四组实验
+### 7.3 Run All Four Sequentially
 
-在全部 8 个节点上按上节设置环境变量，选择一个新的、各节点一致的 `RUN_ID`，然后各执行一次
+After exporting the variables above on all 8 nodes with a fresh matching `RUN_ID`, run on each node:
 
 ```bash
 bash train_pipeline.sh
 ```
 
-流水线按 AdamW、Muon、SignSGD、LAMB 的顺序调用上表中的四个入口。四个阶段依次使用从 `MASTER_PORT` 开始的四个连续端口，默认是 29503 至 29506。每个阶段单独保存日志和检查点。某个阶段返回错误时，脚本记录该阶段和退出码，继续执行后续阶段。若有失败，最后汇总并返回非零退出码。
+The pipeline runs AdamW → Muon → SignSGD → LAMB sequentially on four consecutive ports starting at `MASTER_PORT` (default `29503`–`29506`), writing separate logs and checkpoints per stage. If a stage fails, its exit code is logged and subsequent stages continue; the pipeline returns a non-zero exit code at the end if any stage failed.
 
-### 7.4 核对结果
+### 7.4 Check Results
 
-训练日志写入 `$OUTPUT_DIR/<优化器>/$RUN_ID/node<编号>.log`，末步检查点写入同一运行目录的 `checkpoints/`。默认输出目录为工程下的 `runs/`。例如，查看 AdamW 第 4769 步的终末验证结果可运行
+Logs are written to `$OUTPUT_DIR/<optimizer>/$RUN_ID/node<rank>.log`, and final checkpoints to `checkpoints/` inside the same directory (default base: `runs/`). Example command to check AdamW's final validation loss at step 4,769:
 
 ```bash
 grep 'validation loss at iteration 4769 on validation set' "$OUTPUT_DIR/adam/$RUN_ID"/node*.log
