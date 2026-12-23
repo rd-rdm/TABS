@@ -1,0 +1,49 @@
+{
+  "optimizer": "nadamw",
+  "seed": 42,
+  "training_policy": {
+    "clip_error_if_nonfinite": null,
+    "clip_foreach": null,
+    "clipping_position": null,
+    "effective_optimizer_values": {
+      "aux_dropout_rate": 0.0,
+      "beta1": 0.9731333693827139,
+      "beta2": 0.9981232922116359,
+      "configuration_source": "v18_nadamw_peak_preserved_user_approved_isqrt_warmup10k",
+      "dropout_rate": 0.0,
+      "epsilon": 1e-08,
+      "freeze_status": "user_approved_isqrt_keep_peak_trial",
+      "implementation": "historical_algoperf_custom_nadamw",
+      "label_smoothing": 0.1,
+      "learning_rate": 0.001308209823469072,
+      "name": "nadamw",
+      "notes": "Independent 2026-09-09 seed42 trial: preserve the v18 peak and all non-scheduler optimizer values; 10000-update warmup then inverse-square-root decay. No endpoint, floor, warm restart or checkpoint initialization. Old source/config/results remain intact for rollback; not full paper or formal reproduction.",
+      "scheduler": "linear_warmup_inverse_sqrt",
+      "schema_version": 1,
+      "source_commit": "27774a6e5cb4c0f9a879bf7216306306da3e2ebc",
+      "source_file": "reference_algorithms/target_setting_algorithms/pytorch_nadamw.py",
+      "warmup_steps": 10000,
+      "weight_decay": 0.16375311233774334
+    },
+    "gradient_clip_norm": null,
+    "learning_rate_semantics": "learning_rate_used is this update; learning_rate is the next update",
+    "scheduler_class": "InverseSqrtWarmupLR"
+  },
+  "limits": {
+    "eval_max_batches": null,
+    "eval_period_seconds": 2400.0,
+    "max_steps": null,
+    "max_training_seconds": 101780.0,
+    "scheduler_target_steps": null
+  },
+  "device": {
+    "kind": "npu",
+    "device_name": "Ascend910_9392",
+    "precision": "fp32",
+    "torch_npu_version": "2.10.0.post2",
+    "torch_version": "2.10.0+cpu"
+  },
+  "world_size": 16,
+  "model_parameter_count": 32321792,
+  "continuation": {}
+}

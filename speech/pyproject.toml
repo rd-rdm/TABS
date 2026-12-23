@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conformer-npu-benchmark"
+version = "0.1.0"
+description = "Auditable LibriSpeech Conformer-CTC benchmark for Ascend NPU"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.24",
+  "PyYAML>=6.0",
+  "sentencepiece>=0.1.99",
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+audio = ["soundfile>=0.12"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["conformer_benchmark*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+

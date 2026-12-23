@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.runtime/
+work/
+*.pt
+*.distcp
+*.safetensors

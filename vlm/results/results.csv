@@ -1,0 +1,13 @@
+seed,optimizer,run_id,audited,last_step,validation_loss,zero_image_delta,median_step_ms
+42,adamw,formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s42,True,100000,7.11903,0.6642166,903.9
+42,muon,formal_s1_gbs64_100k_parallel_20260919_v2_muon_s42,True,100000,7.150609,0.6600228,1101.8
+42,signsgd,formal_s1_gbs64_100k_parallel_20260919_v2_signsgd_s42,True,100000,11.0725,0.4681121,914.55
+42,lamb,formal_s1_gbs64_100k_parallel_20260919_v2_lamb_s42,True,100000,7.419532,0.4096294,1046.7
+43,muon,formal_s1_gbs64_100k_parallel_20260919_v2_muon_s43,True,100000,7.157803,0.6629381,1107.9
+43,signsgd,formal_s1_gbs64_100k_parallel_20260919_v2_signsgd_s43,True,100000,10.96978,0.6664177,915.1
+43,lamb,formal_s1_gbs64_100k_parallel_20260919_v2_lamb_s43,True,100000,7.413568,0.3997151,1052.15
+43,adamw,formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s43,True,100000,7.0567,0.7147646,907.1
+44,signsgd,formal_s1_gbs64_100k_parallel_20260919_v2_signsgd_s44,True,100000,11.04621,0.3882065,916.6
+44,lamb,formal_s1_gbs64_100k_parallel_20260919_v2_lamb_s44,True,100000,7.425321,0.3755432,1037.0
+44,adamw,formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s44,True,100000,6.998857,0.7667986,911.9
+44,muon,formal_s1_gbs64_100k_parallel_20260919_v2_muon_s44,True,100000,7.165429,0.6423339,1099.3

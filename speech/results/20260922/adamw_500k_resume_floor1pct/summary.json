@@ -1,0 +1,64 @@
+{
+  "id": "adamw_500k_resume_floor1pct",
+  "algorithm": "adamw",
+  "seed": 42,
+  "description": "500k parent + 1%-peak floor continuation",
+  "status": "converged",
+  "stop_reason": "validation_plateau",
+  "final_result_step": 595679,
+  "last_logged_step": 595600,
+  "full_evaluation_count": 50,
+  "last_test": {
+    "split": "test",
+    "wer": 0.052315473368104944,
+    "ctc_loss": 0.1604907226875794,
+    "word_errors": 2317,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 595679,
+    "training_seconds": 117600.1042554659
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.08970700664376703,
+    "ctc_loss": 0.3092191435719063,
+    "word_errors": 8331,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 595679,
+    "training_seconds": 117600.1042554659
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.08298786462651692,
+    "ctc_loss": 0.2867371297103623,
+    "word_errors": 7707,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 510861,
+    "training_seconds": 100800.09921954689
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.0471674682200998,
+    "ctc_loss": 0.14854086196055283,
+    "word_errors": 2089,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 510861,
+    "training_seconds": 100800.09921954689
+  },
+  "training_seconds": 117600.1042554659,
+  "parent_training_seconds": 101780.04635670688,
+  "segment_training_seconds": 15820.057898759027,
+  "resume_boundaries": [
+    {
+      "global_step": 515821,
+      "training_seconds": 101780.04635670688,
+      "learning_rates": [
+        2.106913873888147e-05
+      ]
+    }
+  ],
+  "complete_five_seed_benchmark": false
+}

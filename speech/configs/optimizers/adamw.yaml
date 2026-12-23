@@ -1,0 +1,21 @@
+schema_version: 1
+name: adamw
+freeze_status: user_approved_cosine_floor_seed42_trial
+implementation: torch_adamw_historical_semantics
+source_commit: 7970388e739aca7612672ed3f931ca8e007605b5
+source_file: reference_algorithms/target_setting_algorithms/pytorch_adamw.py
+configuration_source: original_adamw_99999_with_user_approved_one_percent_floor
+learning_rate: 0.002106913873888147
+beta1: 0.8231189937738506
+beta2: 0.8774571227688758
+epsilon: 1.0e-8
+weight_decay: 0.27590534177690645
+warmup_steps: 1999
+scheduler: linear_warmup_cosine_decay
+scheduler_target_steps: 99999
+clamp_cosine_after_end: true
+cosine_min_lr_ratio: 0.01
+dropout_rate: 0.1
+aux_dropout_rate: 0.1
+label_smoothing: 0.0
+notes: "Independent fresh seed42 trial approved 2026-09-10. Preserve original peak, 1999-step warmup and non-scheduler settings. Total decay horizon including warmup is 99999, not a training cap. Cosine to 1% of peak then constant. Preserve old sources and records; no checkpoint initialization or automatic formal-scoring claim."

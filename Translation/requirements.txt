@@ -1,0 +1,8 @@
+numpy
+sacrebleu==2.5.1
+scikit-learn
+sentencepiece==0.2.1
+torch==2.1.0
+torch_npu=2.1.0.post8
+torchvision==0.16.0
+tqdm

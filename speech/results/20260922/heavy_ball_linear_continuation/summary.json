@@ -1,0 +1,64 @@
+{
+  "id": "heavy_ball_linear_continuation",
+  "algorithm": "heavy_ball",
+  "seed": 42,
+  "description": "Linear decay to nonzero floor; user-stopped continuation",
+  "status": "stopped_by_user",
+  "stop_reason": "stopped_by_user",
+  "final_result_step": null,
+  "last_logged_step": 443600,
+  "full_evaluation_count": 37,
+  "last_test": {
+    "split": "test",
+    "wer": 0.08516787464155885,
+    "ctc_loss": 0.2501155428317528,
+    "word_errors": 3772,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 441634,
+    "training_seconds": 86400.1675134647
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.13768857207464277,
+    "ctc_loss": 0.4364967822810998,
+    "word_errors": 12787,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 441634,
+    "training_seconds": 86400.1675134647
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.13768857207464277,
+    "ctc_loss": 0.4364967822810998,
+    "word_errors": 12787,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 441634,
+    "training_seconds": 86400.1675134647
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.08516787464155885,
+    "ctc_loss": 0.2501155428317528,
+    "word_errors": 3772,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 441634,
+    "training_seconds": 86400.1675134647
+  },
+  "training_seconds": null,
+  "parent_training_seconds": null,
+  "segment_training_seconds": null,
+  "resume_boundaries": [
+    {
+      "global_step": 99999,
+      "training_seconds": 19874.834863633034,
+      "learning_rates": [
+        0.00013082100000000012
+      ]
+    }
+  ],
+  "complete_five_seed_benchmark": false
+}

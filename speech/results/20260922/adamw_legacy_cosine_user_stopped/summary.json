@@ -1,0 +1,64 @@
+{
+  "id": "adamw_legacy_cosine_user_stopped",
+  "algorithm": "adamw",
+  "seed": 42,
+  "description": "Original cosine continuation; stopped by user",
+  "status": "stopped_by_user",
+  "stop_reason": "stopped_by_user",
+  "final_result_step": null,
+  "last_logged_step": 400400,
+  "full_evaluation_count": 34,
+  "last_test": {
+    "split": "test",
+    "wer": 0.14737293684662106,
+    "ctc_loss": 0.42967957992736794,
+    "word_errors": 6527,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 400130,
+    "training_seconds": 79200.07197836961
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.21836134770483154,
+    "ctc_loss": 0.7002050480333515,
+    "word_errors": 20279,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 400130,
+    "training_seconds": 79200.07197836961
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.09070841723287641,
+    "ctc_loss": 0.3025494425928009,
+    "word_errors": 8424,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 291289,
+    "training_seconds": 57600.188521623844
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.05333152701573754,
+    "ctc_loss": 0.1596612078652136,
+    "word_errors": 2362,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 291289,
+    "training_seconds": 57600.188521623844
+  },
+  "training_seconds": null,
+  "parent_training_seconds": null,
+  "segment_training_seconds": null,
+  "resume_boundaries": [
+    {
+      "global_step": 99999,
+      "training_seconds": 19673.25473823992,
+      "learning_rates": [
+        0.0
+      ]
+    }
+  ],
+  "complete_five_seed_benchmark": false
+}

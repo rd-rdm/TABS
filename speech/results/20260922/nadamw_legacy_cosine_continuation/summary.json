@@ -1,0 +1,64 @@
+{
+  "id": "nadamw_legacy_cosine_continuation",
+  "algorithm": "nadamw",
+  "seed": 42,
+  "description": "Original cosine with unbounded post-end rebound; legacy continuation",
+  "status": "success",
+  "stop_reason": "test_target_reached",
+  "final_result_step": 275554,
+  "last_logged_step": 275500,
+  "full_evaluation_count": 24,
+  "last_test": {
+    "split": "test",
+    "wer": 0.04560951929372982,
+    "ctc_loss": 0.14372731250080203,
+    "word_errors": 2020,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 275554,
+    "training_seconds": 55200.1390973698
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.07953138291572,
+    "ctc_loss": 0.2773883564437194,
+    "word_errors": 7386,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 275554,
+    "training_seconds": 55200.1390973698
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.07953138291572,
+    "ctc_loss": 0.2773883564437194,
+    "word_errors": 7386,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 275554,
+    "training_seconds": 55200.1390973698
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.04560951929372982,
+    "ctc_loss": 0.14372731250080203,
+    "word_errors": 2020,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 275554,
+    "training_seconds": 55200.1390973698
+  },
+  "training_seconds": 55200.1390973698,
+  "parent_training_seconds": 20012.951343208028,
+  "segment_training_seconds": 35187.18775416177,
+  "resume_boundaries": [
+    {
+      "global_step": 99999,
+      "training_seconds": 20012.951343208028,
+      "learning_rates": [
+        0.0
+      ]
+    }
+  ],
+  "complete_five_seed_benchmark": false
+}

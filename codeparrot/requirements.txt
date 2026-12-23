@@ -1,0 +1,7 @@
+# Python 3.9; PyTorch's platform-specific wheels must match the host architecture.
+torch==2.1.0
+numpy==1.26.4
+transformers==4.41.2
+tokenizers==0.19.1
+safetensors==0.4.3
+huggingface-hub==0.31.4

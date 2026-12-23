@@ -1,0 +1,56 @@
+{
+  "id": "nadamw_original99999",
+  "algorithm": "nadamw",
+  "seed": 42,
+  "description": "Original 99999-step cosine, before continuation",
+  "status": "algorithm_failure",
+  "stop_reason": "max_steps",
+  "final_result_step": 99999,
+  "last_logged_step": 99900,
+  "full_evaluation_count": 9,
+  "last_test": {
+    "split": "test",
+    "wer": 0.04983178667389194,
+    "ctc_loss": 0.15267305960225597,
+    "word_errors": 2207,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 99999,
+    "training_seconds": 20012.951343208028
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.08466765013082944,
+    "ctc_loss": 0.2882934722144094,
+    "word_errors": 7863,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 99999,
+    "training_seconds": 20012.951343208028
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.08466765013082944,
+    "ctc_loss": 0.2882934722144094,
+    "word_errors": 7863,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 99999,
+    "training_seconds": 20012.951343208028
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.04983178667389194,
+    "ctc_loss": 0.15267305960225597,
+    "word_errors": 2207,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 99999,
+    "training_seconds": 20012.951343208028
+  },
+  "training_seconds": 20012.951343208028,
+  "parent_training_seconds": null,
+  "segment_training_seconds": null,
+  "resume_boundaries": [],
+  "complete_five_seed_benchmark": false
+}

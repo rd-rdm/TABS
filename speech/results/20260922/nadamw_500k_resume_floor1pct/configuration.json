@@ -1,0 +1,83 @@
+{
+  "optimizer": "nadamw",
+  "seed": 42,
+  "training_policy": {
+    "clip_error_if_nonfinite": null,
+    "clip_foreach": null,
+    "clipping_position": null,
+    "effective_optimizer_values": {
+      "aux_dropout_rate": 0.0,
+      "beta1": 0.9731333693827139,
+      "beta2": 0.9981232922116359,
+      "clamp_cosine_after_end": true,
+      "configuration_source": "historical_nadamw_point_user_approved_500k_clamped_decay",
+      "dropout_rate": 0.0,
+      "epsilon": 1e-08,
+      "freeze_status": "user_approved_500k_candidate",
+      "implementation": "historical_algoperf_custom_nadamw",
+      "label_smoothing": 0.1,
+      "learning_rate": 0.001308209823469072,
+      "name": "nadamw",
+      "notes": "2026-09-08 user-approved fresh seed42 candidate. Only decay endpoint and post-end clamp changed; warmup and optimizer values preserved. Label smoothing remains ignored by historical CTC. Old completed/interrupted attempts are preserved separately.",
+      "scheduler": "linear_warmup_cosine_decay_clamped",
+      "scheduler_target_steps": 500000,
+      "schema_version": 1,
+      "source_commit": "27774a6e5cb4c0f9a879bf7216306306da3e2ebc",
+      "source_file": "reference_algorithms/target_setting_algorithms/pytorch_nadamw.py",
+      "warmup_steps": 9999,
+      "weight_decay": 0.16375311233774334
+    },
+    "gradient_clip_norm": null,
+    "learning_rate_semantics": "learning_rate_used is this update; learning_rate is the next update",
+    "scheduler_class": "SequentialLR"
+  },
+  "limits": {
+    "eval_max_batches": null,
+    "eval_period_seconds": 2400.0,
+    "max_steps": null,
+    "max_training_seconds": null,
+    "scheduler_target_steps": 500000
+  },
+  "learning_rate_change": {
+    "floor": 1.3082098234690721e-05,
+    "floor_ratio": 0.01,
+    "global_step": 443091,
+    "next_update_learning_rates": [
+      4.3058781444279816e-05
+    ],
+    "restored_learning_rates": [
+      4.3058781444279816e-05
+    ],
+    "rule": "continue_existing_cosine_until_floor_then_hold",
+    "warmup_restarted": false
+  },
+  "stopping_policy": {
+    "best_model_selection": "lowest_full_validation_wer_earliest_tie",
+    "min_delta": 0.0005,
+    "monitor": "validation.wer",
+    "name": "validation_wer_plateau_v1",
+    "patience_evaluations": 6,
+    "patience_history": "new_lr_regime_only; original evaluations retained",
+    "reference": "last_effective_improvement_not_previous_observation",
+    "start_step": 500000,
+    "step_limit_enabled": false,
+    "test_target_stops_training": false,
+    "time_limit_enabled": false,
+    "units": "ratio"
+  },
+  "device": {
+    "kind": "npu",
+    "device_name": "Ascend910_9392",
+    "precision": "fp32",
+    "torch_npu_version": "2.10.0.post2",
+    "torch_version": "2.10.0+cpu"
+  },
+  "world_size": 16,
+  "model_parameter_count": 32321792,
+  "continuation": {
+    "parent_global_step": 443091,
+    "parent_training_seconds": 88800.0596967371,
+    "scheduler_policy": "restore_position_then_apply_explicit_floor",
+    "protocol_changed": true
+  }
+}

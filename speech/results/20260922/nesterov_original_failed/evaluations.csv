@@ -1,0 +1,1 @@
+global_step,training_seconds,split,wer,ctc_loss,word_errors,reference_words,target_tokens

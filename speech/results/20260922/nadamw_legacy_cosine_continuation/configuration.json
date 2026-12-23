@@ -1,0 +1,26 @@
+{
+  "optimizer": "nadamw",
+  "seed": 42,
+  "limits": {
+    "eval_max_batches": null,
+    "eval_period_seconds": 2400.0,
+    "max_steps": null,
+    "max_training_seconds": 101780.0,
+    "scheduler_target_steps": 99999
+  },
+  "device": {
+    "kind": "npu",
+    "device_name": "Ascend910_9392",
+    "precision": "fp32",
+    "torch_npu_version": "2.10.0.post2",
+    "torch_version": "2.10.0+cpu"
+  },
+  "world_size": 16,
+  "model_parameter_count": 32321792,
+  "continuation": {
+    "parent_global_step": 99999,
+    "parent_training_seconds": 20012.951343208028,
+    "scheduler_policy": "restore_unchanged_and_continue_naturally",
+    "protocol_changed": true
+  }
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800">
+<style>
+text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172033}
+.title{font-size:26px;font-weight:700}.subtitle{font-size:14px;fill:#596579}
+.axis{font-size:13px;fill:#4b5563}.small{font-size:12px;fill:#64748b}
+.label{font-size:13px;font-weight:600}.value{font-size:12px;font-weight:700}
+</style>
+<rect width="1500" height="800" fill="#ffffff"/>
+<text x="70.00" y="48.00" class="title" text-anchor="start">Steady-State Time Comparison</text>
+<text x="70.00" y="76.00" class="subtitle" text-anchor="start">Median over the stable WSD region (steps 115–4578); lower is better</text>
+<text x="80.00" y="103.00" class="label" text-anchor="start">End-to-end step time</text>
+<rect x="80" y="125" width="640" height="530" fill="#fbfdff" stroke="#dbe3ee"/>
+<line x1="80" y1="655.00" x2="720" y2="655.00" stroke="#e7edf5"/>
+<text x="72.00" y="659.00" class="axis" text-anchor="end">0</text>
+<line x1="80" y1="549.00" x2="720" y2="549.00" stroke="#e7edf5"/>
+<text x="72.00" y="553.00" class="axis" text-anchor="end">620</text>
+<line x1="80" y1="443.00" x2="720" y2="443.00" stroke="#e7edf5"/>
+<text x="72.00" y="447.00" class="axis" text-anchor="end">1240</text>
+<line x1="80" y1="337.00" x2="720" y2="337.00" stroke="#e7edf5"/>
+<text x="72.00" y="341.00" class="axis" text-anchor="end">1860</text>
+<line x1="80" y1="231.00" x2="720" y2="231.00" stroke="#e7edf5"/>
+<text x="72.00" y="235.00" class="axis" text-anchor="end">2480</text>
+<line x1="80" y1="125.00" x2="720" y2="125.00" stroke="#e7edf5"/>
+<text x="72.00" y="129.00" class="axis" text-anchor="end">3100</text>
+<rect x="106.88" y="192.33" width="74.24" height="462.67" rx="5" fill="#64748b" fill-opacity="0.88"/>
+<text x="144.00" y="184.33" class="value" text-anchor="middle">2706.2</text>
+<text x="144.00" y="679.00" class="axis" text-anchor="middle"><tspan x="144.00" dy="0">adamw_nozero</tspan><tspan x="144.00" dy="16">lr0.001_12b</tspan></text>
+<rect x="234.88" y="202.31" width="74.24" height="452.69" rx="5" fill="#2563eb" fill-opacity="0.88"/>
+<text x="272.00" y="194.31" class="value" text-anchor="middle">2647.8</text>
+<text x="272.00" y="679.00" class="axis" text-anchor="middle"><tspan x="272.00" dy="0">adam_zero_mid1</tspan><tspan x="272.00" dy="16">lr1e-3_12b</tspan></text>
+<rect x="362.88" y="168.27" width="74.24" height="486.73" rx="5" fill="#f97316" fill-opacity="0.88"/>
+<text x="400.00" y="160.27" class="value" text-anchor="middle">2846.9</text>
+<text x="400.00" y="679.00" class="axis" text-anchor="middle"><tspan x="400.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="400.00" dy="16">zero_elemdup</tspan></text>
+<rect x="490.88" y="198.00" width="74.24" height="457.00" rx="5" fill="#16a34a" fill-opacity="0.88"/>
+<text x="528.00" y="190.00" class="value" text-anchor="middle">2673.0</text>
+<text x="528.00" y="679.00" class="axis" text-anchor="middle"><tspan x="528.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="528.00" dy="16">zero_ownerroute</tspan></text>
+<rect x="618.88" y="199.29" width="74.24" height="455.71" rx="5" fill="#9333ea" fill-opacity="0.88"/>
+<text x="656.00" y="191.29" class="value" text-anchor="middle">2665.5</text>
+<text x="656.00" y="679.00" class="axis" text-anchor="middle"><tspan x="656.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="656.00" dy="16">zero_layerwise</tspan></text>
+<text x="88.00" y="143.00" class="small" text-anchor="start">milliseconds</text>
+<text x="810.00" y="103.00" class="label" text-anchor="start">Optimizer inner step</text>
+<rect x="810" y="125" width="610" height="530" fill="#fbfdff" stroke="#dbe3ee"/>
+<line x1="810" y1="655.00" x2="1420" y2="655.00" stroke="#e7edf5"/>
+<text x="802.00" y="659.00" class="axis" text-anchor="end">0</text>
+<line x1="810" y1="549.00" x2="1420" y2="549.00" stroke="#e7edf5"/>
+<text x="802.00" y="553.00" class="axis" text-anchor="end">44</text>
+<line x1="810" y1="443.00" x2="1420" y2="443.00" stroke="#e7edf5"/>
+<text x="802.00" y="447.00" class="axis" text-anchor="end">88</text>
+<line x1="810" y1="337.00" x2="1420" y2="337.00" stroke="#e7edf5"/>
+<text x="802.00" y="341.00" class="axis" text-anchor="end">132</text>
+<line x1="810" y1="231.00" x2="1420" y2="231.00" stroke="#e7edf5"/>
+<text x="802.00" y="235.00" class="axis" text-anchor="end">176</text>
+<line x1="810" y1="125.00" x2="1420" y2="125.00" stroke="#e7edf5"/>
+<text x="802.00" y="129.00" class="axis" text-anchor="end">220</text>
+<rect x="835.62" y="613.71" width="70.76" height="41.29" rx="5" fill="#64748b" fill-opacity="0.88"/>
+<text x="871.00" y="605.71" class="value" text-anchor="middle">17.14</text>
+<text x="871.00" y="679.00" class="axis" text-anchor="middle"><tspan x="871.00" dy="0">adamw_nozero</tspan><tspan x="871.00" dy="16">lr0.001_12b</tspan></text>
+<rect x="957.62" y="650.30" width="70.76" height="4.70" rx="5" fill="#2563eb" fill-opacity="0.88"/>
+<text x="993.00" y="642.30" class="value" text-anchor="middle">1.95</text>
+<text x="993.00" y="679.00" class="axis" text-anchor="middle"><tspan x="993.00" dy="0">adam_zero_mid1</tspan><tspan x="993.00" dy="16">lr1e-3_12b</tspan></text>
+<rect x="1079.62" y="185.41" width="70.76" height="469.59" rx="5" fill="#f97316" fill-opacity="0.88"/>
+<text x="1115.00" y="177.41" class="value" text-anchor="middle">194.9</text>
+<text x="1115.00" y="679.00" class="axis" text-anchor="middle"><tspan x="1115.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="1115.00" dy="16">zero_elemdup</tspan></text>
+<rect x="1201.62" y="597.30" width="70.76" height="57.70" rx="5" fill="#16a34a" fill-opacity="0.88"/>
+<text x="1237.00" y="589.30" class="value" text-anchor="middle">23.95</text>
+<text x="1237.00" y="679.00" class="axis" text-anchor="middle"><tspan x="1237.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="1237.00" dy="16">zero_ownerroute</tspan></text>
+<rect x="1323.62" y="630.45" width="70.76" height="24.55" rx="5" fill="#9333ea" fill-opacity="0.88"/>
+<text x="1359.00" y="622.45" class="value" text-anchor="middle">10.19</text>
+<text x="1359.00" y="679.00" class="axis" text-anchor="middle"><tspan x="1359.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="1359.00" dy="16">zero_layerwise</tspan></text>
+<text x="818.00" y="143.00" class="small" text-anchor="start">milliseconds</text>
+<text x="750.00" y="735.00" class="label" text-anchor="middle">muon_splitqkv_tpna_zero_elemdup → zero_ownerroute: step 1.065× / inner 8.139×</text>
+<text x="750.00" y="765.00" class="label" text-anchor="middle">muon_splitqkv_tpna_zero_elemdup → zero_layerwise: step 1.068× / inner 19.129×</text>
+</svg>

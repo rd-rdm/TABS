@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "public_runtime_reference_not_reader_preflight_evidence",
+  "architecture": "aarch64",
+  "python": "3.12.13",
+  "formal_runtime": {
+    "torch": "2.10.0+cpu",
+    "torch_npu": "2.10.0.post2",
+    "cann": "9.0.1",
+    "distributed_backend": "hccl"
+  },
+  "container_image": {
+    "repository": "quay.io/ascend/vllm-ascend",
+    "tag": "v0.23.0rc1-a3-openeuler",
+    "id": "sha256:3c9f4c404bf4daab3e2d8e8bc90726839510cf38e1cfd71cdc90a4694bd3d215",
+    "repo_digest": null,
+    "os": "linux",
+    "architecture": "arm64",
+    "identity_policy": "Compare the inspected local image ID; tag equality alone is insufficient."
+  },
+  "hardware_target": {
+    "family": "A3",
+    "soc_name": "Ascend910_9392",
+    "nodes": ["node-a", "node-b"],
+    "logical_devices_per_node": 8,
+    "physical_cards_per_node": 4,
+    "chips_per_physical_card": 2,
+    "hbm_mib_per_logical_device": 65536,
+    "hbm_mib_per_physical_card": 131072,
+    "world_size": 16,
+    "driver_version": "25.2.3"
+  },
+  "eula_policy": "must_not_be_accepted_automatically"
+}

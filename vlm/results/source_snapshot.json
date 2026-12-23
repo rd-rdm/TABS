@@ -1,0 +1,28 @@
+{
+  "suite": "formal_s1_gbs64_100k_parallel_20260919_v2",
+  "source_results_sha256": "d1e5eba7a1f61bf439649ba617752c61c6c62c509e3affa1484da53e55b51f10",
+  "source_protocol_sha256": "aca86e750e1cb26d2e18ac6049a239374143b958a60d7b285891f0d904edbf5a",
+  "source_ready_sha256": "95219b1c77bdf81c2908e07fe548e1d5e9833186649c3b79460a41b85eb12af9",
+  "frozen_source_sha256": {
+    "code/frozen/pretrain_qwen2vl_fsdp3_stage.py": "13b31bb5287ff569194ddbf16db09d2778590ed9fb226bfa8ca85dd4df45e6c2",
+    "code/frozen/pretrain_qwen2vl_initial.py": "9b1856e7f4529477c57c251a5b0bd1eb4bef73ffebd4da3b673f7b0349952c5c",
+    "code/frozen/pretrain_qwen2vl_full.py": "60a9581ce4f943fde405f066864255c62a8aa29e0f2cc363666d248b19edfb69",
+    "code/frozen/benchmark_optimizers.py": "583559d59af19f805e3e1f8aca7e2e60164f18698bc86e37984ed1920681045b",
+    "code/frozen/muon_optimizer.py": "1404c53902bcc4b1a6c8395001d036311ed360a8d9c1bcc9f14e24214eef7683",
+    "code/frozen/lamb_optimizer.py": "aa84f6fed3da6e75c0bb512bc0afa829ea8244bba1df4b47a4ca34fc42de70c2",
+    "code/frozen/formal_comparison_runtime.py": "a61c14e05f2d49f176dba5c0ecb3de6a8ed6e8d0eb28dce48b877276f3e018b1",
+    "code/frozen/tar_reader_cache.py": "25954d158fe4e3776dc5cadfd669f3dce00fa4ad2fe9cadc13164ef65fabd532",
+    "code/frozen/torch210_checkpoint_compat.py": "d459d1f41345450f387f0378fdf2961a77c676e56b372bf9efe69fe0f702d4c0",
+    "code/frozen/prepare_vlm_fsdp3_stage.py": "6cf4ed19312337abbbc4928309212912c3df87b169b3746b611c109641bfbdb7",
+    "code/frozen/prepare_vlm_initial_run.py": "ab1f918c37af4f8b75fdfa10de51065c474df51f939130057b7cf7070f11d928",
+    "code/frozen/launch_vlm_fsdp3_stage.sh": "683e838c643e8795c37b45dd010df94bac99d7ee088ba993e7e80efbc0fae1de",
+    "code/frozen/formal_comparison.py": "a00dac72adadc99753a13fe3af3326f2983ca5c4aef5a95c209b982a0fe6143a",
+    "code/frozen/formal_100k.py": "de56b4fbf64a88e77d0175876dde98bff96a73eac1f5affae7a57bae754c5e66",
+    "code/frozen/queue_formal_100k.sh": "3581b93b4c4a3e6b1db0924e168d051cfa84ec91f4fd0a3d97c4815d35ddd8f4",
+    "code/frozen/test_formal_comparison.py": "62bbc1d44e7af4cb97b601dea9ca49e3ac28551c3d5ad98be936cd0f1518f1b0",
+    "code/frozen/test_fsdp3_muon.py": "1a5adafe593bda50195e910180d2b8b01452226359564a9f729f3f08b5fcb50a",
+    "code/frozen/test_lamb_sharding.py": "0193e636e2d08b66b4f57bb0f93f53f3fa7578f44810576504b74217ba31c844",
+    "code/frozen/test_tar_reader_cache.py": "57767e532a6faf359cc343f7001c26910bec3812ea3f1a4c611f9cd0c9439a34"
+  },
+  "checkpoint_and_images_included": false
+}

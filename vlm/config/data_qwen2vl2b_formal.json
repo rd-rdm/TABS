@@ -1,0 +1,110 @@
+{
+  "dataset_param": {
+    "dataset_type": "huggingface",
+    "preprocess_parameters": {
+      "model_name_or_path": "/mnt/data/vlm_optimizer_bench/models/Qwen2-VL-2B",
+      "use_fast_tokenizer": true,
+      "split_special_tokens": false,
+      "image_resolution": 224,
+      "video_resolution": 128,
+      "video_fps": 2.0,
+      "video_maxlen": 64
+    },
+    "basic_parameters": {
+      "template": "qwen2vl",
+      "dataset_dir": "/mnt/data/vlm_optimizer_bench/datasets/Open-Qwen2VL-Data",
+      "dataset": "/storage/home/user/vlm_c4_fsdp3/comparisons/formal_s1_gbs64_100k_parallel_20260919_v2/data/seed_42/train/*.jsonl",
+      "cache_dir": "/storage/home/user/vlm_c4_fsdp3/runs/formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s42/cache/train",
+      "cutoff_len": 2048,
+      "train_on_prompt": false,
+      "mask_history": false,
+      "overwrite_cache": false,
+      "preprocessing_batch_size": 16,
+      "preprocessing_num_workers": 4,
+      "max_samples": null,
+      "tool_format": null,
+      "streaming": true
+    },
+    "attr": {
+      "system": null,
+      "images": "images",
+      "videos": null,
+      "messages": "messages",
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "observation_tag": null,
+      "function_tag": null,
+      "system_tag": null
+    }
+  },
+  "dataloader_param": {
+    "dataloader_mode": "base",
+    "batch_size": 1,
+    "drop_last": true,
+    "sampler_type": "BaseRandomBatchSampler",
+    "collate_param": {
+      "model_name": "qwen2vl",
+      "ignore_pad_token_for_loss": true
+    },
+    "pin_memory": true,
+    "num_workers": 2,
+    "shuffle": false,
+    "seed": 42
+  },
+  "validation_dataset_param": {
+    "dataset_type": "huggingface",
+    "preprocess_parameters": {
+      "model_name_or_path": "/mnt/data/vlm_optimizer_bench/models/Qwen2-VL-2B",
+      "use_fast_tokenizer": true,
+      "split_special_tokens": false,
+      "image_resolution": 224,
+      "video_resolution": 128,
+      "video_fps": 2.0,
+      "video_maxlen": 64
+    },
+    "basic_parameters": {
+      "template": "qwen2vl",
+      "dataset_dir": "/mnt/data/vlm_optimizer_bench/datasets/Open-Qwen2VL-Data",
+      "dataset": "/storage/home/user/vlm_c4_fsdp3/comparisons/formal_s1_gbs64_100k_parallel_20260919_v2/data/validation/*.jsonl",
+      "cache_dir": "/storage/home/user/vlm_c4_fsdp3/runs/formal_s1_gbs64_100k_parallel_20260919_v2_adamw_s42/cache/validation",
+      "cutoff_len": 2048,
+      "train_on_prompt": false,
+      "mask_history": false,
+      "overwrite_cache": false,
+      "preprocessing_batch_size": 16,
+      "preprocessing_num_workers": 4,
+      "max_samples": null,
+      "tool_format": null,
+      "streaming": true
+    },
+    "attr": {
+      "system": null,
+      "images": "images",
+      "videos": null,
+      "messages": "messages",
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "observation_tag": null,
+      "function_tag": null,
+      "system_tag": null
+    }
+  },
+  "validation_dataloader_param": {
+    "dataloader_mode": "base",
+    "batch_size": 1,
+    "drop_last": true,
+    "sampler_type": "BaseRandomBatchSampler",
+    "collate_param": {
+      "model_name": "qwen2vl",
+      "ignore_pad_token_for_loss": true
+    },
+    "pin_memory": true,
+    "num_workers": 0,
+    "shuffle": false,
+    "seed": 4242
+  }
+}

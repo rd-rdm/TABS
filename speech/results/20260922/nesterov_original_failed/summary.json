@@ -1,0 +1,20 @@
+{
+  "id": "nesterov_original_failed",
+  "algorithm": "nesterov",
+  "seed": 42,
+  "description": "Original Nesterov attempt; numerical failure before full evaluation",
+  "status": "failed",
+  "stop_reason": "failed",
+  "final_result_step": null,
+  "last_logged_step": 9500,
+  "full_evaluation_count": 0,
+  "last_test": null,
+  "last_validation": null,
+  "best_validation": null,
+  "test_at_best_validation": null,
+  "training_seconds": null,
+  "parent_training_seconds": null,
+  "segment_training_seconds": null,
+  "resume_boundaries": [],
+  "complete_five_seed_benchmark": false
+}

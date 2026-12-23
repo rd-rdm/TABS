@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800">
+<style>
+text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172033}
+.title{font-size:26px;font-weight:700}.subtitle{font-size:14px;fill:#596579}
+.axis{font-size:13px;fill:#4b5563}.small{font-size:12px;fill:#64748b}
+.label{font-size:13px;font-weight:600}.value{font-size:12px;font-weight:700}
+</style>
+<rect width="1500" height="800" fill="#ffffff"/>
+<text x="70.00" y="48.00" class="title" text-anchor="start">Peak NPU Memory Comparison</text>
+<text x="70.00" y="76.00" class="subtitle" text-anchor="start">Framework max allocated is comparable across all runs; external HBM requires active sampler records</text>
+<text x="80.00" y="103.00" class="label" text-anchor="start">Framework max allocated</text>
+<rect x="80" y="125" width="640" height="530" fill="#fbfdff" stroke="#dbe3ee"/>
+<line x1="80" y1="655.00" x2="720" y2="655.00" stroke="#e7edf5"/>
+<text x="72.00" y="659.00" class="axis" text-anchor="end">0</text>
+<line x1="80" y1="549.00" x2="720" y2="549.00" stroke="#e7edf5"/>
+<text x="72.00" y="553.00" class="axis" text-anchor="end">11200</text>
+<line x1="80" y1="443.00" x2="720" y2="443.00" stroke="#e7edf5"/>
+<text x="72.00" y="447.00" class="axis" text-anchor="end">22400</text>
+<line x1="80" y1="337.00" x2="720" y2="337.00" stroke="#e7edf5"/>
+<text x="72.00" y="341.00" class="axis" text-anchor="end">33600</text>
+<line x1="80" y1="231.00" x2="720" y2="231.00" stroke="#e7edf5"/>
+<text x="72.00" y="235.00" class="axis" text-anchor="end">44800</text>
+<line x1="80" y1="125.00" x2="720" y2="125.00" stroke="#e7edf5"/>
+<text x="72.00" y="129.00" class="axis" text-anchor="end">56000</text>
+<rect x="106.88" y="215.70" width="74.24" height="439.30" rx="5" fill="#64748b" fill-opacity="0.88"/>
+<text x="144.00" y="207.70" class="value" text-anchor="middle">46416.3</text>
+<text x="144.00" y="679.00" class="axis" text-anchor="middle"><tspan x="144.00" dy="0">adamw_nozero</tspan><tspan x="144.00" dy="16">lr0.001_12b</tspan></text>
+<rect x="234.88" y="278.25" width="74.24" height="376.75" rx="5" fill="#2563eb" fill-opacity="0.88"/>
+<text x="272.00" y="270.25" class="value" text-anchor="middle">39807.9</text>
+<text x="272.00" y="679.00" class="axis" text-anchor="middle"><tspan x="272.00" dy="0">adam_zero_mid1</tspan><tspan x="272.00" dy="16">lr1e-3_12b</tspan></text>
+<rect x="362.88" y="278.92" width="74.24" height="376.08" rx="5" fill="#f97316" fill-opacity="0.88"/>
+<text x="400.00" y="270.92" class="value" text-anchor="middle">39736.8</text>
+<text x="400.00" y="679.00" class="axis" text-anchor="middle"><tspan x="400.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="400.00" dy="16">zero_elemdup</tspan></text>
+<rect x="490.88" y="278.91" width="74.24" height="376.09" rx="5" fill="#16a34a" fill-opacity="0.88"/>
+<text x="528.00" y="270.91" class="value" text-anchor="middle">39737.8</text>
+<text x="528.00" y="679.00" class="axis" text-anchor="middle"><tspan x="528.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="528.00" dy="16">zero_ownerroute</tspan></text>
+<rect x="618.88" y="272.47" width="74.24" height="382.53" rx="5" fill="#9333ea" fill-opacity="0.88"/>
+<text x="656.00" y="264.47" class="value" text-anchor="middle">40418.5</text>
+<text x="656.00" y="679.00" class="axis" text-anchor="middle"><tspan x="656.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="656.00" dy="16">zero_layerwise</tspan></text>
+<text x="88.00" y="143.00" class="small" text-anchor="start">MB</text>
+<text x="810.00" y="103.00" class="label" text-anchor="start">External active HBM peak</text>
+<rect x="810" y="125" width="610" height="530" fill="#fbfdff" stroke="#dbe3ee"/>
+<line x1="810" y1="655.00" x2="1420" y2="655.00" stroke="#e7edf5"/>
+<text x="802.00" y="659.00" class="axis" text-anchor="end">0</text>
+<line x1="810" y1="549.00" x2="1420" y2="549.00" stroke="#e7edf5"/>
+<text x="802.00" y="553.00" class="axis" text-anchor="end">11600</text>
+<line x1="810" y1="443.00" x2="1420" y2="443.00" stroke="#e7edf5"/>
+<text x="802.00" y="447.00" class="axis" text-anchor="end">23200</text>
+<line x1="810" y1="337.00" x2="1420" y2="337.00" stroke="#e7edf5"/>
+<text x="802.00" y="341.00" class="axis" text-anchor="end">34800</text>
+<line x1="810" y1="231.00" x2="1420" y2="231.00" stroke="#e7edf5"/>
+<text x="802.00" y="235.00" class="axis" text-anchor="end">46400</text>
+<line x1="810" y1="125.00" x2="1420" y2="125.00" stroke="#e7edf5"/>
+<text x="802.00" y="129.00" class="axis" text-anchor="end">58000</text>
+<rect x="835.62" y="169.92" width="70.76" height="485.08" rx="5" fill="#64748b" fill-opacity="0.88"/>
+<text x="871.00" y="161.92" class="value" text-anchor="middle">53084.0</text>
+<text x="871.00" y="679.00" class="axis" text-anchor="middle"><tspan x="871.00" dy="0">adamw_nozero</tspan><tspan x="871.00" dy="16">lr0.001_12b</tspan></text>
+<text x="993.00" y="639.00" class="value" text-anchor="middle">N/A</text>
+<text x="993.00" y="679.00" class="axis" text-anchor="middle"><tspan x="993.00" dy="0">adam_zero_mid1</tspan><tspan x="993.00" dy="16">lr1e-3_12b</tspan></text>
+<rect x="1079.62" y="235.80" width="70.76" height="419.20" rx="5" fill="#f97316" fill-opacity="0.88"/>
+<text x="1115.00" y="227.80" class="value" text-anchor="middle">45875.0</text>
+<text x="1115.00" y="679.00" class="axis" text-anchor="middle"><tspan x="1115.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="1115.00" dy="16">zero_elemdup</tspan></text>
+<rect x="1201.62" y="235.80" width="70.76" height="419.20" rx="5" fill="#16a34a" fill-opacity="0.88"/>
+<text x="1237.00" y="227.80" class="value" text-anchor="middle">45875.0</text>
+<text x="1237.00" y="679.00" class="axis" text-anchor="middle"><tspan x="1237.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="1237.00" dy="16">zero_ownerroute</tspan></text>
+<rect x="1323.62" y="229.80" width="70.76" height="425.20" rx="5" fill="#9333ea" fill-opacity="0.88"/>
+<text x="1359.00" y="221.80" class="value" text-anchor="middle">46531.0</text>
+<text x="1359.00" y="679.00" class="axis" text-anchor="middle"><tspan x="1359.00" dy="0">muon_splitqkv_tpna</tspan><tspan x="1359.00" dy="16">zero_layerwise</tspan></text>
+<text x="818.00" y="143.00" class="small" text-anchor="start">MB</text>
+<text x="750.00" y="742.00" class="subtitle" text-anchor="middle">adam_zero_mid1_lr1e-3_12b external HBM is N/A because its historical sampler captured no active-NPU records.</text>
+<text x="750.00" y="770.00" class="label" text-anchor="middle">muon_splitqkv_tpna_zero_layerwise: +682 MB vs zero_elemdup from aligned padding; still about -6.0 GB/NPU vs Muon no-ZeRO.</text>
+</svg>

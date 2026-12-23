@@ -1,0 +1,56 @@
+{
+  "id": "nesterov_linear_clip1",
+  "algorithm": "nesterov",
+  "seed": 42,
+  "description": "Public row11 + gradient clip1; linear decay to nonzero floor",
+  "status": "algorithm_failure",
+  "stop_reason": "max_training_seconds",
+  "final_result_step": 512355,
+  "last_logged_step": 512300,
+  "full_evaluation_count": 43,
+  "last_test": {
+    "split": "test",
+    "wer": 0.07929734245523719,
+    "ctc_loss": 0.2336818182000462,
+    "word_errors": 3512,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 512355,
+    "training_seconds": 101780.072527637
+  },
+  "last_validation": {
+    "split": "validation",
+    "wer": 0.13016184087262703,
+    "ctc_loss": 0.4169637499765615,
+    "word_errors": 12088,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 512355,
+    "training_seconds": 101780.072527637
+  },
+  "best_validation": {
+    "split": "validation",
+    "wer": 0.12984957305451766,
+    "ctc_loss": 0.4165003996268587,
+    "word_errors": 12059,
+    "reference_words": 92869,
+    "target_tokens": 159993,
+    "global_step": 507433,
+    "training_seconds": 100800.16404852492
+  },
+  "test_at_best_validation": {
+    "split": "test",
+    "wer": 0.07907155275576329,
+    "ctc_loss": 0.23388079749316668,
+    "word_errors": 3502,
+    "reference_words": 44289,
+    "target_tokens": 77927,
+    "global_step": 507433,
+    "training_seconds": 100800.16404852492
+  },
+  "training_seconds": 101780.072527637,
+  "parent_training_seconds": 0.0,
+  "segment_training_seconds": 101780.072527637,
+  "resume_boundaries": [],
+  "complete_five_seed_benchmark": false
+}

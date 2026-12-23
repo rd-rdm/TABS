@@ -1,0 +1,6 @@
+# Supplement to the existing Ascend and Matbench environment described in README.md.
+# The training image supplies CANN, torch, torch-npu, matbench, matminer and pymatgen.
+torch-geometric==2.6.1
+numpy
+tqdm
+matplotlib

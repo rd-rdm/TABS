@@ -1,0 +1,60 @@
+[
+  {
+    "id": "nesterov_row11_prevalidation",
+    "algorithm": "nesterov",
+    "seed": 42,
+    "status": "failed",
+    "configuration": "row11_no_clip",
+    "wer_available": false,
+    "note": "Different public configuration; not merged with original seed42."
+  },
+  {
+    "id": "nesterov_stability_A",
+    "algorithm": "nesterov",
+    "seed": 42,
+    "status": "diagnostic_failed_step4102",
+    "configuration": "row11_no_clip_amplitude_diagnostic",
+    "wer_available": false,
+    "note": "Diagnostic only; wall time not comparable with training time."
+  },
+  {
+    "id": "nesterov_stability_B",
+    "algorithm": "nesterov",
+    "seed": 42,
+    "status": "diagnostic_completed_12000_steps_no_anomaly_observed",
+    "configuration": "row11_clip1_amplitude_diagnostic",
+    "wer_available": false,
+    "note": "Reached planned step12000 bound; both nodes exited0; all16 amplitude event chains verified. No WER, no scoring credit, not a convergence or full-repair claim."
+  },
+  {
+    "id": "historical_nadamw_seed42_preserved",
+    "algorithm": "nadamw",
+    "seed": 42,
+    "status": "completed",
+    "configuration": "historical_99999_cosine_and_continuation",
+    "wer_available": true,
+    "note": "Old successful attempt preserved; not combined with the new 500k configuration."
+  },
+  {
+    "id": "historical_nadamw_seed1234_preserved",
+    "algorithm": "nadamw",
+    "seed": 1234,
+    "status": "interrupted",
+    "configuration": "historical_99999_cosine",
+    "wer_available": true,
+    "note": "External interruption preserved; fresh new seed42 is not a resume."
+  },
+  {
+    "id": "historical_adamw_seed42_user_stopped",
+    "algorithm": "adamw",
+    "seed": 42,
+    "status": "stopped_by_user",
+    "configuration": "historical_99999_cosine_and_continuation",
+    "wer_available": true,
+    "note": "User explicitly stopped old attempt to restart with 500k candidate. Last logged step400400, last complete checkpoint400130. Stop intent in execution/restart500k_v1/control_snapshot_20260908_0920.json."
+  },
+  {
+    "id": "old_schedule_final_seed42_preserved",
+    "note": "Old v18 cosine NadamW/AdamW results are preserved separately and excluded from this v19 comparison."
+  }
+]

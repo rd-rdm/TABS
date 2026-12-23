@@ -1,0 +1,19 @@
+schema_version: 1
+name: heavy_ball
+freeze_status: blocked_missing_direct_mapping
+implementation: torch_sgd_heavy_ball_historical_semantics
+source_commit: 27774a6e5cb4c0f9a879bf7216306306da3e2ebc
+source_file: reference_algorithms/target_setting_algorithms/pytorch_momentum.py
+configuration_source: paper_table_32_candidate_not_formally_mapped
+candidate:
+  learning_rate: 0.130821
+  beta1: 0.973133
+  weight_decay: 2.90e-7
+  warmup_factor: 0.05
+  decay_steps_factor: 0.816545
+  end_factor: 0.001
+  dropout_rate: 0.1
+  aux_dropout_rate: 0.1
+  label_smoothing: 0.0
+notes: "Official paper reports best Conformer validation WER 0.132797 but does not directly map that result to a row in Table 32. Candidate is retained for smoke tests only."
+

@@ -1,0 +1,25 @@
+/data1/maysh_file/anaconda3/envs/pytorch_ascend/lib/python3.9/site-packages/torch_npu/utils/collect_env.py:59: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/data1/maysh_file/anaconda3/envs/pytorch_ascend/lib/python3.9/site-packages/torch_npu/utils/collect_env.py:59: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.0.RC3.20/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+usage: main_apex_d76_npu.py [-h] [--data DIR] [-a ARCH] [-j N]
+                            [--num_classes N] [--save_ckpt_path DIR]
+                            [--epochs N] [--start-epoch N] [-b N] [--lr LR]
+                            [--momentum M] [--wd W] [--model-config CONF]
+                            [--lr-schedule SCHEDULE] [--warmup E]
+                            [--label-smoothing S] [--mixup ALPHA]
+                            [--bn-weight-decay]
+                            [--static-loss-scale STATIC_LOSS_SCALE]
+                            [--dynamic-loss-scale] [--nesterov] [--amp]
+                            [--fp16] [--workspace DIR]
+                            [--raport-file RAPORT_FILE] [-p N] [--resume PATH]
+                            [-e] [--pretrained] [--world-size WORLD_SIZE]
+                            [--rank RANK] [--dist-url DIST_URL]
+                            [--dist-backend DIST_BACKEND] [--seed SEED]
+                            [--gpu GPU] [--multiprocessing-distributed]
+                            [-bm N] [--device DEVICE]
+                            [--device-list DEVICE_LIST] [--addr ADDR]
+                            [--checkpoint-nameprefix CHECKPOINT_NAMEPREFIX]
+                            [--checkpoint-freq N] [-t] [--graph_mode]
+                            [--bin_mode] [--precision_mode PRECISION_MODE]
+main_apex_d76_npu.py: error: argument --data: expected one argument

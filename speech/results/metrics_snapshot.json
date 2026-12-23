@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "snapshot_utc": "2026-09-11T11:17:01.643880+00:00",
+  "wer_units": "ratio",
+  "timing_units": "cumulative_pure_training_seconds",
+  "records": [
+    {
+      "run_label": "nadamw_legacy_cosine_continuation",
+      "optimizer": "nadamw",
+      "seed": 42,
+      "status": "success",
+      "stop_reason": "test_target_reached",
+      "global_step": 275554,
+      "training_seconds": 55200.1390973698,
+      "evaluations": [
+        {
+          "ctc_loss": 0.2773883564437194,
+          "reference_words": 92869,
+          "split": "validation",
+          "target_tokens": 159993,
+          "wer": 0.07953138291572,
+          "word_errors": 7386
+        },
+        {
+          "ctc_loss": 0.14372731250080203,
+          "reference_words": 44289,
+          "split": "test",
+          "target_tokens": 77927,
+          "wer": 0.04560951929372982,
+          "word_errors": 2020
+        }
+      ],
+      "protocol_changed": true,
+      "source_kind": "result.json",
+      "source_sha256": "f26d65bbbbffcba2a78cd200736e163d52ac04ed592f899131fa9b2060b719f1"
+    },
+    {
+      "run_label": "nadamw_inverse_sqrt",
+      "optimizer": "nadamw",
+      "seed": 42,
+      "status": "algorithm_failure",
+      "stop_reason": "max_training_seconds",
+      "global_step": 505351,
+      "training_seconds": 101780.08709062648,
+      "evaluations": [
+        {
+          "ctc_loss": 0.3244326021294682,
+          "reference_words": 92869,
+          "split": "validation",
+          "target_tokens": 159993,
+          "wer": 0.09595236300595462,
+          "word_errors": 8911
+        },
+        {
+          "ctc_loss": 0.16843036992954946,
+          "reference_words": 44289,
+          "split": "test",
+          "target_tokens": 77927,
+          "wer": 0.05590552958974011,
+          "word_errors": 2476
+        }
+      ],
+      "protocol_changed": null,
+      "source_kind": "result.json",
+      "source_sha256": "54cfa4317b00255bb0336115cb4e40957945b896f4be716614c36e8218955e4e"
+    },
+    {
+      "run_label": "adamw_inverse_sqrt",
+      "optimizer": "adamw",
+      "seed": 42,
+      "status": "algorithm_failure",
+      "stop_reason": "max_training_seconds",
+      "global_step": 508029,
+      "training_seconds": 101780.04105983721,
+      "evaluations": [
+        {
+          "ctc_loss": 0.37474525252667307,
+          "reference_words": 92869,
+          "split": "validation",
+          "target_tokens": 159993,
+          "wer": 0.11550678913307993,
+          "word_errors": 10727
+        },
+        {
+          "ctc_loss": 0.20300346698673116,
+          "reference_words": 44289,
+          "split": "test",
+          "target_tokens": 77927,
+          "wer": 0.06859491070017386,
+          "word_errors": 3038
+        }
+      ],
+      "protocol_changed": null,
+      "source_kind": "result.json",
+      "source_sha256": "4ccbcf0d2fe56acbab9c9bd8dd14198384b9659da0eadd434ccc582988a6b163"
+    },
+    {
+      "run_label": "nesterov_linear_clip1",
+      "optimizer": "nesterov",
+      "seed": 42,
+      "status": "algorithm_failure",
+      "stop_reason": "max_training_seconds",
+      "global_step": 512355,
+      "training_seconds": 101780.072527637,
+      "evaluations": [
+        {
+          "ctc_loss": 0.4169637499765615,
+          "reference_words": 92869,
+          "split": "validation",
+          "target_tokens": 159993,
+          "wer": 0.13016184087262703,
+          "word_errors": 12088
+        },
+        {
+          "ctc_loss": 0.2336818182000462,
+          "reference_words": 44289,
+          "split": "test",
+          "target_tokens": 77927,
+          "wer": 0.07929734245523719,
+          "word_errors": 3512
+        }
+      ],
+      "protocol_changed": null,
+      "source_kind": "result.json",
+      "source_sha256": "9768b0ee9e6e0029f660e52971cedab0c7f9a7c9d82ac2c476982c5c76705e5f"
+    },
+    {
+      "run_label": "heavy_ball_linear_continuation",
+      "optimizer": "heavy_ball",
+      "seed": 42,
+      "status": "stopped_by_user",
+      "stop_reason": "user_stop_last_complete_evaluation",
+      "global_step": 441634,
+      "training_seconds": 86400.1675134647,
+      "evaluations": [
+        {
+          "ctc_loss": 0.4364967822810998,
+          "reference_words": 92869,
+          "split": "validation",
+          "target_tokens": 159993,
+          "wer": 0.13768857207464277,
+          "word_errors": 12787
+        },
+        {
+          "ctc_loss": 0.2501155428317528,
+          "reference_words": 44289,
+          "split": "test",
+          "target_tokens": 77927,
+          "wer": 0.08516787464155885,
+          "word_errors": 3772
+        }
+      ],
+      "source_kind": "evaluation_event",
+      "source_event_sha256": "1f8a71f4aaeb7ca500aaff2e1252b1ee9fc504d2f39f0ef764b67c73f920715c",
+      "source_sha256": "0de498a54acca3b2bb813f0c0b9d2d7064fdeced3258d987ba483e73a53f8160"
+    },
+    {
+      "run_label": "nadamw_cosine99999_floor1pct",
+      "optimizer": "nadamw",
+      "seed": 42,
+      "status": "running_snapshot_legacy_stopping",
+      "global_step": 155140,
+      "training_seconds": 31200.05253761378,
+      "evaluations": [
+        {
+          "ctc_loss": 0.2950956252773559,
+          "reference_words": 92869,
+          "split": "validation",
+          "target_tokens": 159993,
+          "wer": 0.08488300724676695,
+          "word_errors": 7883
+        },
+        {
+          "ctc_loss": 0.15619658963677543,
+          "reference_words": 44289,
+          "split": "test",
+          "target_tokens": 77927,
+          "wer": 0.04901894375578586,
+          "word_errors": 2171
+        }
+      ],
+      "source_kind": "evaluation_event",
+      "source_event_sha256": "14e0548dfc562c3d02adc67b9cc18850870b2b02d7a383f8753db619d24a7c6e",
+      "evaluation_utc": "2026-09-11T11:16:28.374993+00:00",
+      "protocol_changed": false
+    },
+    {
+      "run_label": "adamw_cosine99999_floor1pct",
+      "optimizer": "adamw",
+      "seed": 42,
+      "status": "running_snapshot_legacy_stopping",
+      "global_step": 139391,
+      "training_seconds": 31200.235128103406,
+      "evaluations": [
+        {
+          "ctc_loss": 0.3066848285940635,
+          "reference_words": 92869,
+          "split": "validation",
+          "target_tokens": 159993,
+          "wer": 0.08879173890103263,
+          "word_errors": 8246
+        },
+        {
+          "ctc_loss": 0.16238843224267585,
+          "reference_words": 44289,
+          "split": "test",
+          "target_tokens": 77927,
+          "wer": 0.05190905190905191,
+          "word_errors": 2299
+        }
+      ],
+      "source_kind": "evaluation_event",
+      "source_event_sha256": "36bf36ea39ba7a8e630f5d9d685872ec6c9cf5fcb3959a69b23108c54fd6351e",
+      "evaluation_utc": "2026-09-11T11:16:30.297785+00:00",
+      "protocol_changed": false
+    }
+  ],
+  "notes": [
+    "Whitelisted numeric extract; original private logs and checkpoints are not included.",
+    "These observations were collected under earlier stopping rules. They are not results of the newly published plateau-only policy.",
+    "Heavy Ball contains the last full evaluation, not a final evaluation at the exact stop time.",
+    "The old NadamW continuation changed protocol; it is not a fresh from-scratch multi-seed benchmark.",
+    "Hashes identify retained local source evidence but this excerpt is not the full hash-chained event log."
+  ]
+}
